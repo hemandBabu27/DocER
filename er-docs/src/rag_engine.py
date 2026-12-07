@@ -791,6 +791,28 @@ class ERDocsRAG:
                 "mode_used": mode,
             }
 
+        # Semester-only course-list questions are answered directly from the
+        # indexed course catalogue. They should not depend on semantic retrieval
+        # scoring, which can incorrectly mark short queries such as "S6 courses"
+        # as out of scope.
+        intent = self.parse_query_intent(query)
+        if (
+            intent["semesters"]
+            and len(intent["semesters"]) == 1
+            and not intent["explicit_codes"]
+            and not intent["matched_courses"]
+            and re.search(r"\\b(list|courses?|subjects?|credits?|curriculum)\\b", query, re.I)
+        ):
+            sem_courses = [c for c in self.courses if c["semester"] == intent["semesters"][0]]
+            if sem_courses:
+                answer = self.synthesize_offline(query, [], intent)
+                return {
+                    "answer": answer,
+                    "results": [],
+                    "in_scope": True,
+                    "mode_used": "offline_catalogue",
+                }
+
         results, intent, is_in_scope = self.retrieve(
             query=query,
             top_k=top_k,
