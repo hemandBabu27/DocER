@@ -1,0 +1,882 @@
+[
+  {
+    "course_code": "24ESP107",
+    "course_title": "TECHNICAL ENGLISH FOR ENGINEERS",
+    "semester": "S1",
+    "track": "Core / Curriculum",
+    "ltpjsc": "",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 45,
+    "page_end": 50
+  },
+  {
+    "course_code": "24EST105",
+    "course_title": "FUNDAMENTALS OF ELECTRONICS ENGINEERING",
+    "semester": "S1",
+    "track": "Core / Curriculum",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 40,
+    "page_end": 44
+  },
+  {
+    "course_code": "24EST117",
+    "course_title": "Basics of Electrical Engineering",
+    "semester": "S1",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 0 0 0 2 2",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 61,
+    "page_end": 64
+  },
+  {
+    "course_code": "24EST119",
+    "course_title": "Basic Mechanical Engineering",
+    "semester": "S1",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 0 0 0 2 2",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 65,
+    "page_end": 68
+  },
+  {
+    "course_code": "24HUL111",
+    "course_title": "DESIGN THINKING",
+    "semester": "S1",
+    "track": "Core / Curriculum",
+    "ltpjsc": "0 0 2 0 2 1",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 56,
+    "page_end": 60
+  },
+  {
+    "course_code": "24MAT101",
+    "course_title": "CALCULUS and LINEAR ALGEBRA",
+    "semester": "S1",
+    "track": "Core / Curriculum",
+    "ltpjsc": "1 0 0 3 4 2024",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 26,
+    "page_end": 32
+  },
+  {
+    "course_code": "24MCP110 / 24MCP210",
+    "course_title": "IDEA LAB",
+    "semester": "S1",
+    "track": "Core / Curriculum",
+    "ltpjsc": "",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 51,
+    "page_end": 55
+  },
+  {
+    "course_code": "24PYP102",
+    "course_title": "ENGINEERING PHYSICS (FOR CIRCUIT BRANCHES)",
+    "semester": "S1",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 1 2 0 4 4",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 33,
+    "page_end": 39
+  },
+  {
+    "course_code": "24CYP203",
+    "course_title": "ENGINEERING CHEMISTRY (Circuit Branches)",
+    "semester": "S2",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 1 2 0 4 4",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 76,
+    "page_end": 82
+  },
+  {
+    "course_code": "24ESL207",
+    "course_title": "MANUFACTURING PRACTICES",
+    "semester": "S2",
+    "track": "Core / Curriculum",
+    "ltpjsc": "0 0 4 0 4 2",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 99,
+    "page_end": 102
+  },
+  {
+    "course_code": "24ESP204",
+    "course_title": "PROBLEM SOLVING AND PROGRAMMING",
+    "semester": "S2",
+    "track": "Core / Curriculum",
+    "ltpjsc": "3 0 2 0 5 4",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 83,
+    "page_end": 91
+  },
+  {
+    "course_code": "24EST206",
+    "course_title": "ENGINEERING GRAPHICS Introduction",
+    "semester": "S2",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 2 0 0 2 4",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 92,
+    "page_end": 98
+  },
+  {
+    "course_code": "24HUT211",
+    "course_title": "UNIVERSAL HUMAN VALUES-II",
+    "semester": "S2",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 1 0 0 2 3",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 109,
+    "page_end": 113
+  },
+  {
+    "course_code": "24MAP200",
+    "course_title": "Ordinary Differential Equations and Transforms",
+    "semester": "S2",
+    "track": "Core / Curriculum",
+    "ltpjsc": "3 1 2 0 5 5",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 70,
+    "page_end": 75
+  },
+  {
+    "course_code": "24MCT110 / 24MCT210",
+    "course_title": "SPORTS AND WELLNESS",
+    "semester": "S2",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 0 0 0 2 1",
+    "source_file": "er-curriculum-syllabus.pdf",
+    "page_start": 103,
+    "page_end": 108
+  },
+  {
+    "course_code": "24EEM309",
+    "course_title": "ELECTRICAL ENERGY SYSTEMS",
+    "semester": "S3",
+    "track": "Minor",
+    "ltpjsc": "0 0 0 0 4 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 43,
+    "page_end": 47
+  },
+  {
+    "course_code": "24EEM310",
+    "course_title": "ELECTRICAL MACHINES",
+    "semester": "S3",
+    "track": "Minor",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 48,
+    "page_end": 52
+  },
+  {
+    "course_code": "24ERJ303",
+    "course_title": "DIGITAL ELECTRONICS AND LOGIC DESIGN",
+    "semester": "S3",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 0 2 2 5 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 13,
+    "page_end": 20
+  },
+  {
+    "course_code": "24ERP304",
+    "course_title": "DATA STRUCTURES AND ALGORITHMS",
+    "semester": "S3",
+    "track": "Core / Curriculum",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 21,
+    "page_end": 26
+  },
+  {
+    "course_code": "24ERT305",
+    "course_title": "SENSOR & SENSOR CIRCUITS",
+    "semester": "S3",
+    "track": "Core / Curriculum",
+    "ltpjsc": "1 0 0 2 3 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 27,
+    "page_end": 31
+  },
+  {
+    "course_code": "24ESP307",
+    "course_title": "SYSTEM SIMULATION AND VIRTUAL INSTRUMENTATION LAB",
+    "semester": "S3",
+    "track": "Core / Curriculum",
+    "ltpjsc": "0 2 0 2 2 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 37,
+    "page_end": 41
+  },
+  {
+    "course_code": "24EST332",
+    "course_title": "NETWORK THEORY",
+    "semester": "S3",
+    "track": "Core / Curriculum",
+    "ltpjsc": "0 0 0 2 2 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 9,
+    "page_end": 12
+  },
+  {
+    "course_code": "24HUT310",
+    "course_title": "LIFE SKILLS AND PROFESSIONAL ETHICS",
+    "semester": "S3",
+    "track": "Core / Curriculum",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 32,
+    "page_end": 36
+  },
+  {
+    "course_code": "24MAP301",
+    "course_title": "ADVANCED LINEAR ALGEBRA, COMPLEX ANALYSIS AND PARTIAL DIFFERENTIAL EQUATIONS",
+    "semester": "S3",
+    "track": "Core / Curriculum",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 2,
+    "page_end": 8
+  },
+  {
+    "course_code": "24EEM409",
+    "course_title": "DISTRIBUTED GENERATION",
+    "semester": "S4",
+    "track": "Minor",
+    "ltpjsc": "0 0 0 0 4 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 94,
+    "page_end": 97
+  },
+  {
+    "course_code": "24EEM410",
+    "course_title": "POWER ELECTRONIC CONVERTERS",
+    "semester": "S4",
+    "track": "Minor",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 98,
+    "page_end": 102
+  },
+  {
+    "course_code": "24ERH410",
+    "course_title": "INFORMATION THEORY FOR CYBER SECURITY",
+    "semester": "S4",
+    "track": "Honours",
+    "ltpjsc": "0 0 0 0 4 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 109,
+    "page_end": 113
+  },
+  {
+    "course_code": "24ERJ404",
+    "course_title": "SOLID STATE ELECTRONIC DEVICES AND CIRCUITS",
+    "semester": "S4",
+    "track": "Core / Curriculum",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 70,
+    "page_end": 75
+  },
+  {
+    "course_code": "24ERP403",
+    "course_title": "ELECTRICAL TECHNOLOGY",
+    "semester": "S4",
+    "track": "Core / Curriculum",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 64,
+    "page_end": 69
+  },
+  {
+    "course_code": "24ERP407",
+    "course_title": "OBJECT ORIENTED PROGRAMMING USING JAVA",
+    "semester": "S4",
+    "track": "Core / Curriculum",
+    "ltpjsc": "0 2 0 3 2 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 88,
+    "page_end": 92
+  },
+  {
+    "course_code": "24ERT401",
+    "course_title": "COMPUTER ORGANIZATION AND ARCHITECTURE",
+    "semester": "S4",
+    "track": "Core / Curriculum",
+    "ltpjsc": "1 0 0 3 4 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 54,
+    "page_end": 58
+  },
+  {
+    "course_code": "24ERT402",
+    "course_title": "SIGNALS AND SYSTEMS",
+    "semester": "S4",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 1 0 0 2 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 59,
+    "page_end": 63
+  },
+  {
+    "course_code": "24HUT435",
+    "course_title": "ENGINEERING ECONOMICS",
+    "semester": "S4",
+    "track": "Core / Curriculum",
+    "ltpjsc": "3 0 0 0 3 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 76,
+    "page_end": 81
+  },
+  {
+    "course_code": "24MCT406",
+    "course_title": "ENVIRONMENTAL SCIENCES",
+    "semester": "S4",
+    "track": "Core / Curriculum",
+    "ltpjsc": "0 0 0 3 0 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 82,
+    "page_end": 87
+  },
+  {
+    "course_code": "24EEH509 / 24ERH509",
+    "course_title": "LINEAR INTEGRATED CIRCUITS",
+    "semester": "S5",
+    "track": "Honours",
+    "ltpjsc": "0 0 0 0 4 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 166,
+    "page_end": 169
+  },
+  {
+    "course_code": "24EEM509",
+    "course_title": "SMART GRID",
+    "semester": "S5",
+    "track": "Minor",
+    "ltpjsc": "0 0 0 0 4 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 156,
+    "page_end": 160
+  },
+  {
+    "course_code": "24EEM510",
+    "course_title": "BATTERY TECHNOLOGY",
+    "semester": "S5",
+    "track": "Minor",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 161,
+    "page_end": 164
+  },
+  {
+    "course_code": "24ERH510",
+    "course_title": "DATA ENCRYPTION",
+    "semester": "S5",
+    "track": "Honours",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 170,
+    "page_end": 173
+  },
+  {
+    "course_code": "24ERP504",
+    "course_title": "OPERATING SYSTEMS",
+    "semester": "S5",
+    "track": "Core / Curriculum",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 135,
+    "page_end": 145
+  },
+  {
+    "course_code": "24ERT501",
+    "course_title": "CONTROL SYSTEMS",
+    "semester": "S5",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 1 0 0 2 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 115,
+    "page_end": 129
+  },
+  {
+    "course_code": "24ERT503",
+    "course_title": "ARTIFICIAL INTELLIGENCE THEORY AND APPLICATIONS",
+    "semester": "S5",
+    "track": "Core / Curriculum",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 130,
+    "page_end": 134
+  },
+  {
+    "course_code": "24ERT507",
+    "course_title": "SOFTWARE ENGINEERING",
+    "semester": "S5",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 0 0 0 2 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 150,
+    "page_end": 154
+  },
+  {
+    "course_code": "24HUT535",
+    "course_title": "PROJECT MANAGEMENT AND FINANCE",
+    "semester": "S5",
+    "track": "Core / Curriculum",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 146,
+    "page_end": 149
+  },
+  {
+    "course_code": "24EEH609 / 24ERH609",
+    "course_title": "ADVANCED CONTROL THEORY",
+    "semester": "S6",
+    "track": "Honours",
+    "ltpjsc": "4 0 0 0 0 4",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 284,
+    "page_end": 289
+  },
+  {
+    "course_code": "24EEM609",
+    "course_title": "ENERGY MANAGEMENT AND AUDIT",
+    "semester": "S6",
+    "track": "Minor",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 273,
+    "page_end": 277
+  },
+  {
+    "course_code": "24EEM610",
+    "course_title": "THERMAL MANAGEMENT OF ELECTRIC VEHICLES",
+    "semester": "S6",
+    "track": "Minor",
+    "ltpjsc": "4 0 0 0 4 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 278,
+    "page_end": 282
+  },
+  {
+    "course_code": "24ERE614",
+    "course_title": "BIOSIGNAL PROCESSING",
+    "semester": "S6",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 199,
+    "page_end": 203
+  },
+  {
+    "course_code": "24ERE615",
+    "course_title": "BIO INSTRUMENTATION",
+    "semester": "S6",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 231,
+    "page_end": 235
+  },
+  {
+    "course_code": "24ERE624",
+    "course_title": "Introduction to FPGA",
+    "semester": "S6",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 204,
+    "page_end": 208
+  },
+  {
+    "course_code": "24ERE625",
+    "course_title": "Robotics and Automation",
+    "semester": "S6",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 236,
+    "page_end": 241
+  },
+  {
+    "course_code": "24ERE634",
+    "course_title": "COMPUTER GRAPHICS",
+    "semester": "S6",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 209,
+    "page_end": 213
+  },
+  {
+    "course_code": "24ERE635",
+    "course_title": "MOBILE COMPUTING",
+    "semester": "S6",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 242,
+    "page_end": 247
+  },
+  {
+    "course_code": "24ERE644",
+    "course_title": "INTRODUCTION TO DATA SCIENCE",
+    "semester": "S6",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 214,
+    "page_end": 218
+  },
+  {
+    "course_code": "24ERE645",
+    "course_title": "BIOLOGY FOR ENGINEERS",
+    "semester": "S6",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "0 0 0 3 3 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 248,
+    "page_end": 253
+  },
+  {
+    "course_code": "24ERE654",
+    "course_title": "WIRELESS NETWORK AND COMMUNICATION",
+    "semester": "S6",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 219,
+    "page_end": 230
+  },
+  {
+    "course_code": "24ERE655",
+    "course_title": "ELECTRICAL POWER QUALITY & RELIABILITY",
+    "semester": "S6",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 254,
+    "page_end": 259
+  },
+  {
+    "course_code": "24ERH610",
+    "course_title": "Steganography and Digital Watermarking",
+    "semester": "S6",
+    "track": "Honours",
+    "ltpjsc": "4 0 0 0 4 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 290,
+    "page_end": 295
+  },
+  {
+    "course_code": "24ERI625",
+    "course_title": "CYBER SECURITY",
+    "semester": "S6",
+    "track": "Industry Elective (IEC)",
+    "ltpjsc": "3 0 0 0 0 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 260,
+    "page_end": 263
+  },
+  {
+    "course_code": "24ERP601",
+    "course_title": "COMPUTER NETWORKS",
+    "semester": "S6",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 0 2 0 4 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 177,
+    "page_end": 185
+  },
+  {
+    "course_code": "24ERP602",
+    "course_title": "EMBEDDED SYSTEM DESIGN AND IOT",
+    "semester": "S6",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 0 2 0 4 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 186,
+    "page_end": 192
+  },
+  {
+    "course_code": "24ERS606",
+    "course_title": "SEMINAR",
+    "semester": "S6",
+    "track": "Core / Curriculum",
+    "ltpjsc": "0 0 4 0 4 2",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 264,
+    "page_end": 265
+  },
+  {
+    "course_code": "24ERT603",
+    "course_title": "POWER ELECTRONICS & DRIVES",
+    "semester": "S6",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 1 0 0 2 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 193,
+    "page_end": 198
+  },
+  {
+    "course_code": "24ESP608",
+    "course_title": "CYBER PHYSICAL SYSTEMS",
+    "semester": "S6",
+    "track": "Core / Curriculum",
+    "ltpjsc": "1 0 2 0 3 2",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 267,
+    "page_end": 271
+  },
+  {
+    "course_code": "24SPJ607",
+    "course_title": "SOCIALLY RELEVANT PROJECT",
+    "semester": "S6",
+    "track": "Core / Curriculum",
+    "ltpjsc": "0 0 0 2 1 1",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 266,
+    "page_end": 266
+  },
+  {
+    "course_code": "24EEH709 / 24ERH709",
+    "course_title": "MICRO GRID AND NANO GRID",
+    "semester": "S7",
+    "track": "Honours",
+    "ltpjsc": "4 0 0 0 4 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 350,
+    "page_end": 355
+  },
+  {
+    "course_code": "24EEM709 / 24EEM710",
+    "course_title": "PROJECT IN MINOR",
+    "semester": "S7",
+    "track": "Minor",
+    "ltpjsc": "0 0 4 0 4 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 346,
+    "page_end": 348
+  },
+  {
+    "course_code": "24EEO714",
+    "course_title": "Renewable Energy Systems",
+    "semester": "S7",
+    "track": "Open Elective (OEC)",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 339,
+    "page_end": 344
+  },
+  {
+    "course_code": "24ERE713",
+    "course_title": "E MOBILITY",
+    "semester": "S7",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 311,
+    "page_end": 315
+  },
+  {
+    "course_code": "24ERE723",
+    "course_title": "MODERN OPTIMIZATION TECHNIQUES",
+    "semester": "S7",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 316,
+    "page_end": 319
+  },
+  {
+    "course_code": "24ERE733",
+    "course_title": "DESIGN AND ANALYSIS OF ALGORITHMS",
+    "semester": "S7",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 320,
+    "page_end": 324
+  },
+  {
+    "course_code": "24ERE743",
+    "course_title": "MACHINE LEARNING FOR SMART GRIDS",
+    "semester": "S7",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 325,
+    "page_end": 329
+  },
+  {
+    "course_code": "24ERE753",
+    "course_title": "EDGE COMPUTING",
+    "semester": "S7",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 330,
+    "page_end": 333
+  },
+  {
+    "course_code": "24ERE763",
+    "course_title": "POWER ELECTRONICS FOR RENEWABLES ENERGY SYSTEMS",
+    "semester": "S7",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 334,
+    "page_end": 338
+  },
+  {
+    "course_code": "24ERH707",
+    "course_title": "CYBER FORENSICS",
+    "semester": "S7",
+    "track": "Honours",
+    "ltpjsc": "4 0 0 0 4 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 356,
+    "page_end": 360
+  },
+  {
+    "course_code": "24ERP701",
+    "course_title": "COMPUTER VISION",
+    "semester": "S7",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 1 2 0 4 4",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 298,
+    "page_end": 304
+  },
+  {
+    "course_code": "24ERP702",
+    "course_title": "ENERGY SYSTEMS",
+    "semester": "S7",
+    "track": "Core / Curriculum",
+    "ltpjsc": "2 1 2 0 4 4",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 305,
+    "page_end": 310
+  },
+  {
+    "course_code": "24EEO812",
+    "course_title": "ENERGY CONSERVATION AND MANAGEMENT",
+    "semester": "S8",
+    "track": "Open Elective (OEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 395,
+    "page_end": 398
+  },
+  {
+    "course_code": "24EEO813",
+    "course_title": "ARTIFICIAL INTELLLIGENCE WITH PYTHON",
+    "semester": "S8",
+    "track": "Open Elective (OEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 404,
+    "page_end": 407
+  },
+  {
+    "course_code": "24EEO822",
+    "course_title": "Engineering Applications of Block Chain Technology",
+    "semester": "S8",
+    "track": "Open Elective (OEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 399,
+    "page_end": 403
+  },
+  {
+    "course_code": "24EEO823",
+    "course_title": "Introduction to Electric and Hybrid Vehicles",
+    "semester": "S8",
+    "track": "Open Elective (OEC)",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 408,
+    "page_end": 411
+  },
+  {
+    "course_code": "24ERD804",
+    "course_title": "PROJECT",
+    "semester": "S8",
+    "track": "Core / Curriculum",
+    "ltpjsc": "",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 412,
+    "page_end": 414
+  },
+  {
+    "course_code": "24ERE811",
+    "course_title": "BIG DATA ANALYSIS",
+    "semester": "S8",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 363,
+    "page_end": 367
+  },
+  {
+    "course_code": "24ERE821",
+    "course_title": "CLOUD COMPUTING",
+    "semester": "S8",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 368,
+    "page_end": 372
+  },
+  {
+    "course_code": "24ERE831",
+    "course_title": "R PROGRAMMING",
+    "semester": "S8",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 373,
+    "page_end": 377
+  },
+  {
+    "course_code": "24ERE841",
+    "course_title": "NATURAL LANGUAGE PROCESSING",
+    "semester": "S8",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 378,
+    "page_end": 383
+  },
+  {
+    "course_code": "24ERE851",
+    "course_title": "ARTIFICIAL INTELLLIGENCE WITH PYTHON",
+    "semester": "S8",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "3 0 0 0 3 3",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 384,
+    "page_end": 388
+  },
+  {
+    "course_code": "24ERE861",
+    "course_title": "GRID INTEGRATION OF RENEWABLE ENERGY SYSTEMS",
+    "semester": "S8",
+    "track": "Professional Elective (PEC)",
+    "ltpjsc": "0 0 0 3 3 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 389,
+    "page_end": 394
+  },
+  {
+    "course_code": "24ERH809 / 24ERH810",
+    "course_title": "PROJECT IN HONORS",
+    "semester": "S8",
+    "track": "Honours",
+    "ltpjsc": "0 0 4 0 4 2024",
+    "source_file": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
+    "page_start": 416,
+    "page_end": 418
+  }
+]

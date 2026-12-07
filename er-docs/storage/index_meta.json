@@ -1,0 +1,24 @@
+{
+  "total_chunks": 1364,
+  "total_courses": 88,
+  "chunks_per_file": {
+    "er-curriculum-syllabus.pdf": 312,
+    "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf": 1052
+  },
+  "chunks_per_semester": {
+    "General / Regulations": 36,
+    "Curriculum Overview": 4,
+    "S3": 138,
+    "S5": 160,
+    "S8": 175,
+    "S1": 129,
+    "S2": 119,
+    "S4": 162,
+    "S6": 288,
+    "S7": 153
+  },
+  "source_files": [
+    "er-curriculum-syllabus.pdf",
+    "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf"
+  ]
+}
