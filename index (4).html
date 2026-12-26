@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hemand Babu — Electrical and Computer Engineering student and developer.">
+<title>Hemand Babu | Resume Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4f4;--paper:#fff;--ink:#17191a;--muted:#697074;--line:#e1e4e5;--soft:#f0f2f2;--max:1060px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.58 "Source Sans 3",sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+.material-symbols-rounded{font-family:"Material Symbols Rounded";font-size:18px;line-height:1;vertical-align:middle;font-feature-settings:"liga";-webkit-font-smoothing:antialiased}
+.progress{position:fixed;z-index:20;top:0;left:0;height:2px;width:0;background:#202426;transform-origin:left}
+header{position:sticky;top:0;z-index:10;background:rgba(243,244,244,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,224,225,.8)}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:18px;font-weight:800;letter-spacing:-.7px}.brand span{color:#858c8f}
+.navlinks{display:flex;gap:24px;color:#596166;font-size:13px}.navlinks a{position:relative;transition:color .2s}.navlinks a:after{content:"";position:absolute;left:0;bottom:-7px;width:100%;height:1px;background:#202426;transform:scaleX(0);transform-origin:left;transition:transform .25s}.navlinks a:hover,.navlinks a.active{color:#111}.navlinks a:hover:after,.navlinks a.active:after{transform:scaleX(1)}
+main{padding:46px 0 70px}
+.resume{background:var(--paper);border:1px solid #e3e6e7;box-shadow:0 18px 55px rgba(20,25,28,.045);padding:clamp(25px,5vw,58px)}
+.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:25px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(38px,5.5vw,57px);line-height:1;letter-spacing:-2px;margin:0 0 11px;font-weight:800}
+.role{font-size:16px;color:#50585c;font-weight:600}
+.summary{max-width:650px;color:#626a6e;margin:18px 0 0;font-size:15px}
+.contact-list{display:grid;gap:9px;min-width:210px;font-size:13px;color:#555e62}
+.contact-list a{display:flex;align-items:center;gap:9px;transition:color .2s}.contact-list a:hover{color:#000}
+.contact-list .material-symbols-rounded{font-size:16px;color:#858d91}
+.section{padding:26px 0 24px;border-bottom:1px solid var(--line)}
+.section:last-child{border-bottom:0;padding-bottom:0}
+.section-title{display:flex;align-items:center;gap:13px;margin-bottom:17px}
+.section-title .index{font-size:10px;letter-spacing:1.2px;color:#8a9296;font-weight:700}
+h2{font-size:17px;letter-spacing:.1px;text-transform:uppercase;margin:0;font-weight:800}
+.section-title:after{content:"";height:1px;background:var(--line);flex:1}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.education-row,.experience-row{display:grid;grid-template-columns:135px 1fr;gap:20px;padding:0 0 17px}
+.education-row:last-child,.experience-row:last-child{padding-bottom:0}
+.date{font-size:11px;letter-spacing:.65px;color:#7a8387;font-weight:700;padding-top:3px}
+.item-title{font-size:15px;font-weight:700;margin:0;line-height:1.35}
+.item-sub{font-size:13px;color:var(--muted);margin:3px 0 0}
+ul.details{margin:8px 0 0;padding-left:17px;color:#5e676b;font-size:13px}
+ul.details li{padding:2px 0}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.project{padding:14px 0 16px;border-bottom:1px solid #edf0f0;transition:transform .25s}
+.project:nth-last-child(-n+2){border-bottom:0}
+.project-head{display:flex;justify-content:space-between;gap:15px;align-items:baseline}
+.project h3{font-size:15px;font-weight:700;margin:0}
+.project p{font-size:13px;color:#626b70;margin:5px 0 8px}
+.project-link{font-size:12px;color:#30383c;white-space:nowrap}
+.project-link:hover{text-decoration:underline;text-underline-offset:3px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:10px;color:#586166;background:var(--soft);padding:3px 7px;border:1px solid #e9ecec}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 30px}
+.skill-line{display:grid;grid-template-columns:145px 1fr;gap:12px;font-size:13px}
+.skill-line b{font-weight:700}.skill-line span{color:#5f686d}
+.footer{display:flex;justify-content:space-between;gap:20px;color:#858d91;font-size:11px;padding:18px 2px 0}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:no-preference){.resume{animation:paperIn .8s cubic-bezier(.2,.7,.2,1) both}.topline{animation:rise .7s .12s both}.project:hover{transform:translateX(3px)}}
+@keyframes paperIn{from{opacity:0;transform:translateY(15px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){.navlinks{gap:13px;font-size:12px}.navlinks a:nth-child(2){display:none}.topline{display:block}.contact-list{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:20px}.two-col{grid-template-columns:1fr;gap:22px}.project-grid{grid-template-columns:1fr}.project:nth-last-child(2){border-bottom:1px solid #edf0f0}.skill-grid{grid-template-columns:1fr}.resume{padding:25px 22px}.education-row,.experience-row{grid-template-columns:105px 1fr;gap:12px}}
+@media(max-width:420px){.wrap{width:calc(100% - 24px)}.navlinks{gap:10px}.navlinks a{font-size:11px}.education-row,.experience-row{grid-template-columns:1fr;gap:3px}.date{padding:0}.footer{display:block}.footer span{display:block;margin-bottom:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media print{body{background:#fff}.progress,header{display:none}main{padding:0}.wrap{width:100%}.resume{border:0;box-shadow:none;padding:20px}.reveal{opacity:1;transform:none}.footer{padding-top:10px}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header><div class="wrap nav">
+<a class="brand" href="#top">HB<span>.</span></a>
+<nav class="navlinks" aria-label="Sections"><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav>
+</div></header>
+<main class="wrap" id="top">
+<article class="resume">
+<div class="topline">
+<div>
+<h1>Hemand Babu</h1>
+<div class="role">Electrical &amp; Computer Engineering Student · Developer</div>
+<p class="summary">Engineering student at TKM College of Engineering with interests in full-stack development, AI/ML, embedded systems and robotics. Focused on building practical software and hardware solutions.</p>
+</div>
+<div class="contact-list">
+<a href="mailto:hemandbabu27@gmail.com"><span class="material-symbols-rounded">mail</span>hemandbabu27@gmail.com</a>
+<a href="tel:+919961264742"><span class="material-symbols-rounded">call</span>+91 99612 64742</a>
+<a href="https://www.linkedin.com/in/hemand-babu127/" target="_blank" rel="noreferrer"><span class="material-symbols-rounded">work</span>LinkedIn</a>
+<a href="https://github.com/hemandBabu27" target="_blank" rel="noreferrer"><span class="material-symbols-rounded">code</span>GitHub</a>
+<span><span class="material-symbols-rounded">location_on</span> Kollam, Kerala, India</span>
+</div>
+</div>
+
+<section class="section reveal" id="education">
+<div class="section-title"><span class="index">01</span><h2>Education</h2></div>
+<div class="education-row">
+<div class="date">AUG 2024 — MAY 2028</div>
+<div><h3 class="item-title">TKM College of Engineering</h3><p class="item-sub">B.Tech in Electrical and Computer Engineering · Karicode, Kollam</p><p class="item-sub"><strong>CGPA: 9.90/10</strong></p><p class="item-sub">Relevant coursework: Data Structures &amp; Algorithms, Object-Oriented Programming, Operating Systems, Database Management Systems.</p></div>
+</div>
+</section>
+
+<section class="section reveal" id="experience">
+<div class="section-title"><span class="index">02</span><h2>Experience</h2></div>
+<div class="experience-row"><div class="date">JUN — JUL 2026</div><div><h3 class="item-title">Odoo ERP Intern · Machinser Technologies</h3><p class="item-sub">Remote · 6-week online internship</p><ul class="details"><li>Explored Odoo ERP architecture and core enterprise management modules.</li><li>Configured and tested Sales, Inventory and CRM workflows.</li><li>Studied workflow automation, module integration and centralized data management.</li></ul></div></div>
+<div class="experience-row"><div class="date">MAY — JUL 2026</div><div><h3 class="item-title">Robotics Participant · eLSI Lab Sprint 1.0</h3><p class="item-sub">e-Yantra, IIT Bombay · Remote</p><ul class="details"><li>Developed and simulated PID-based line-following robot algorithms using CoppeliaSim.</li><li>Worked on robotic navigation tasks using control systems and real-time decision-making concepts.</li></ul></div></div>
+<div class="experience-row"><div class="date">JUN — AUG 2025</div><div><h3 class="item-title">STRIDE · Inclusive Innovation Programme</h3><p class="item-sub">K-DISC · Kerala Startup Mission · APJ KTU</p><ul class="details"><li>Participated in designathon and makethon activities involving problem discovery, modelling, prototyping and iteration.</li><li>Selected among 8 finalists for the Inclusive Innovation Summit.</li></ul></div></div>
+</section>
+
+<section class="section reveal" id="projects">
+<div class="section-title"><span class="index">03</span><h2>Selected Projects</h2></div>
+<div class="project-grid">
+<div class="project"><div class="project-head"><h3>Schedul-ER</h3><a class="project-link" href="https://schedul-er-phi.vercel.app/" target="_blank" rel="noreferrer">Live ↗</a></div><p>Academic scheduling platform featuring dynamic timetables, events, noticeboards, polls and administrator access.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">Supabase</span><span class="tag">HTML/CSS</span><span class="tag">Vercel</span></div></div>
+<div class="project"><div class="project-head"><h3>Choose-Electives</h3><a class="project-link" href="https://choose-electives.vercel.app/" target="_blank" rel="noreferrer">Live ↗</a></div><p>Student-facing elective selection platform with structured course discovery and administrative workflows.</p><div class="tags"><span class="tag">SvelteKit</span><span class="tag">Supabase</span><span class="tag">JavaScript</span></div></div>
+<div class="project"><div class="project-head"><h3>TRACE</h3><a class="project-link" href="https://github.com/hemandBabu27/SRP_Project" target="_blank" rel="noreferrer">GitHub ↗</a></div><p>Track, Report And Connect Everyone — a missing-and-found platform concept using item metadata and image-based identification.</p><div class="tags"><span class="tag">SvelteKit</span><span class="tag">AI / Computer Vision</span></div></div>
+<div class="project"><div class="project-head"><h3>DocER</h3><a class="project-link" href="https://github.com/hemandBabu27/DocER" target="_blank" rel="noreferrer">GitHub ↗</a></div><p>AI-assisted academic document exploration for navigating and querying scheme and syllabus information.</p><div class="tags"><span class="tag">AI</span><span class="tag">SvelteKit</span><span class="tag">Document Retrieval</span></div></div>
+<div class="project"><div class="project-head"><h3>CareWeigh</h3></div><p>Weight-based urine output monitoring and alert system using a load cell, Arduino, LCD and buzzer.</p><div class="tags"><span class="tag">Arduino Uno</span><span class="tag">Load Cell</span><span class="tag">Embedded C</span></div></div>
+<div class="project"><div class="project-head"><h3>Temperature-Based Digital Cut-Off</h3></div><p>Four-stage thermal protection circuit using temperature sensing, amplification, ADC conversion and comparator logic.</p><div class="tags"><span class="tag">LM35</span><span class="tag">Op-Amp</span><span class="tag">ADC</span><span class="tag">Comparator</span></div></div>
+<div class="project"><div class="project-head"><h3>eT-Attend</h3></div><p>QR-code attendance app model with teacher and student workflows.</p><div class="tags"><span class="tag">AppSheet</span><span class="tag">Google Sheets</span><span class="tag">QR Code</span></div></div>
+<div class="project"><div class="project-head"><h3>Fog Detection &amp; Alarming Unit</h3></div><p>Arduino-based road-safety prototype that detects fog conditions and activates warning alerts.</p><div class="tags"><span class="tag">Arduino</span><span class="tag">Sensors</span><span class="tag">Embedded Systems</span></div></div>
+</div>
+</section>
+
+<section class="section reveal" id="skills">
+<div class="section-title"><span class="index">04</span><h2>Technical Skills</h2></div>
+<div class="skill-grid">
+<div class="skill-line"><b>Languages</b><span>Python, C, Java, JavaScript, SQL</span></div>
+<div class="skill-line"><b>Frameworks</b><span>Node.js, Express.js, SvelteKit, Streamlit, TensorFlow</span></div>
+<div class="skill-line"><b>Tools &amp; Platforms</b><span>Git, GitHub, Supabase, Firebase, MySQL, Vercel, Arduino</span></div>
+<div class="skill-line"><b>Core Concepts</b><span>DSA, OOP, DBMS, REST APIs, AI/ML, ERP, IoT, Embedded Systems</span></div>
+</div>
+</section>
+
+<section class="section reveal" id="certifications">
+<div class="section-title"><span class="index">05</span><h2>Certification</h2></div>
+<div class="education-row"><div class="date">JUN 2026</div><div><h3 class="item-title">Google AI Essentials</h3><p class="item-sub">Google · Coursera · Credential ID: 5PSXYYTVGP0C</p></div></div>
+</section>
+</article>
+<div class="footer"><span>Hemand Babu · Resume Portfolio</span><span>Source Sans 3 · Minimal monochrome</span></div>
+</main>
+<script>
+const progress=document.getElementById('progress');
+const navLinks=[...document.querySelectorAll('.navlinks a')];
+const sections=[...document.querySelectorAll('main section[id]')];
+const reveals=document.querySelectorAll('.reveal');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced && 'IntersectionObserver' in window){
+ const revealObserver=new IntersectionObserver(entries=>entries.forEach((entry,index)=>{
+  if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}
+ }),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ reveals.forEach(el=>revealObserver.observe(el));
+}else reveals.forEach(el=>el.classList.add('visible'));
+function updateScroll(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ progress.style.width=(max>0?window.scrollY/max*100:0)+'%';
+ let current='';
+ sections.forEach(section=>{if(window.scrollY>=section.offsetTop-150)current=section.id});
+ navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+current));
+}
+window.addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+</script>
+</body>
+</html>
