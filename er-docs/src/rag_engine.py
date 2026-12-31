@@ -633,7 +633,7 @@ class ERDocsRAG:
             if (
                 intent.get("semesters")
                 and len(intent["semesters"]) == 1
-                and re.search(r"\b(list|courses?|subjects?|credits?|curriculum|count|number|many)\b", effective_query, re.I)
+                and re.search(r"\b(list|courses?|subjects?|credits?|curriculum|count|number|many)\b", query, re.I)
             ):
                 sem = intent["semesters"][0]
                 sem_courses = [c for c in self.courses if c.get("semester") == sem]
