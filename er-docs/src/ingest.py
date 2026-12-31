@@ -318,6 +318,8 @@ def extract_all_pages() -> Tuple[List[dict], List[dict]]:
         cleaned = re.sub(r"\n{3,}", "\n\n", page_text).strip()
         if not cleaned:
             continue
+        # Some merged sections omit printed page separators. Avoid false page citations.
+        page_ref = page_num if len(cleaned) <= 6000 else None
 
         sem_match = re.search(
             r"\b(FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH)\s+SEMESTER\b"
@@ -356,8 +358,8 @@ def extract_all_pages() -> Tuple[List[dict], List[dict]]:
                     "track": track,
                     "ltpjsc": ltpjsc,
                     "source_file": "syllabus.md",
-                    "page_start": page_num,
-                    "page_end": page_num,
+                    "page_start": page_ref,
+                    "page_end": page_ref,
                 }
 
         # Course codes in curriculum tables are also useful for lookup even
@@ -402,7 +404,7 @@ def extract_all_pages() -> Tuple[List[dict], List[dict]]:
                 "id": f"chunk_{chunk_counter:05d}",
                 "source_file": "syllabus.md",
                 "source_label": "TKMCE B.Tech Electrical and Computer Engineering — 2024 Scheme",
-                "page": page_num,
+                "page": page_ref,
                 "chunk_in_page": idx + 1,
                 "semester": course.get("semester", current_semester),
                 "track": course.get("track", "Curriculum"),
