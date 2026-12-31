@@ -410,7 +410,7 @@ class ERDocsRAG:
                 if c["course_code"] not in seen_c:
                     seen_c.add(c["course_code"])
                     catalog_lines.append(
-                        f"- {c['course_code']} | {c['course_title']} | {c['semester']} | Track: {c['track']} | L-T-P-J-S-C: {c['ltpjsc']} | {c['source_file']} pp.{c['page_start']}-{c['page_end']}"
+                        f"- {c['course_code']} | {c['course_title']} | {c['semester']} | Track: {c['track']} | L-T-P-J-S-C: {c['ltpjsc']} | {c['source_file']} p.{c['page_start'] or 'not marked'}"
                     )
             if catalog_lines:
                 blocks.append("[MATCHED COURSE METADATA]\n" + "\n".join(catalog_lines))
