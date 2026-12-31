@@ -45,6 +45,22 @@ class TestERDocsRAG(unittest.TestCase):
         self.assertIn("**S3 courses listed in syllabus.md:**", answers[0]["answer"])
         self.assertIn("| Course code | Course name |", answers[0]["answer"])
 
+    def test_followup_question_inherits_course_context(self):
+        history = [{"role": "user", "content": "What is 24ERT402?"}]
+        resolved = self.rag.resolve_followup_query("What about module 2?", history)
+        self.assertIn("24ERT402", resolved)
+        self.assertIn("module 2", resolved.lower())
+
+    def test_followup_new_semester_replaces_previous_semester(self):
+        history = [{"role": "user", "content": "List S3 courses"}]
+        resolved = self.rag.resolve_followup_query("What about S4?", history)
+        intent = self.rag.parse_query_intent(resolved)
+        self.assertEqual(intent["semesters"], ["S4"])
+
+    def test_natural_language_semester_count_question_is_recognized(self):
+        intent = self.rag.parse_query_intent("How many courses are in the third semester?")
+        self.assertEqual(intent["semesters"], ["S3"])
+
     def test_s6_course_list_is_filtered_and_title_cased(self):
         result = self.rag.answer_question("List S6 courses")
         self.assertTrue(result["in_scope"])
