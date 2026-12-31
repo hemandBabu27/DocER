@@ -43,7 +43,8 @@ def source_labels(results):
     for item in results:
         chunk = item.chunk
         course = chunk.get("course_code", "")
-        label = f"{chunk['source_file']} · Page {chunk['page']}"
+        page = chunk.get("page")
+        label = "{} · Page {}".format(chunk["source_file"], page) if page is not None else chunk["source_file"]
         if course:
             label += f" · {course}"
         if label not in seen:
