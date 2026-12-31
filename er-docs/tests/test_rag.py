@@ -31,6 +31,19 @@ class TestERDocsRAG(unittest.TestCase):
         self.assertIn("24ERT401", result["answer"])
         self.assertIn("24ERT402", result["answer"])
 
+    def test_s6_course_list_is_filtered_and_title_cased(self):
+        result = self.rag.answer_question("List S6 courses")
+        self.assertTrue(result["in_scope"])
+        for code in (
+            "24EEM609", "24ERE625", "24ERE664", "24ERP601",
+            "24ERP602", "24ERT603", "24ESP608", "24SPJ607",
+        ):
+            self.assertIn(code, result["answer"])
+        self.assertIn("Renewable And Distributed Energy Systems", result["answer"])
+        self.assertIn("| Course code | Course name |", result["answer"])
+        self.assertNotIn("Category", result["answer"])
+        self.assertNotIn("L-T-P-J-S-C", result["answer"])
+
     def test_unknown_topic_is_refused(self):
         result = self.rag.answer_question("Explain MBBS human anatomy")
         self.assertFalse(result["in_scope"])
