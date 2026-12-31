@@ -116,7 +116,7 @@ def format_course_title(title: str) -> str:
         "Iv": "IV", "Ipv": "IPV", "Pv": "PV", "Dc": "DC",
         "Ac": "AC", "Vlsi": "VLSI", "Rfid": "RFID", "Uav": "UAV",
     }.items():
-        value = re.sub(rf"\\b{old}\\b", new, value)
+        value = re.sub(rf"\b{old}\b", new, value)
     return value
 
 
@@ -557,7 +557,7 @@ class ERDocsRAG:
                         rows.append(
                             f"| {course['course_code']} | {format_course_title(course['course_title'])} |"
                         )
-                    return "\\n".join(rows)
+                    return "\n".join(rows)
             return "I could not find this in syllabus.md."
 
         selected = []
