@@ -404,7 +404,7 @@ class ERDocsRAG:
                     if code in c["course_code"] and c["course_code"] not in seen_c:
                         seen_c.add(c["course_code"])
                         catalog_lines.append(
-                            f"- {c['course_code']} | {c['course_title']} | {c['semester']} | Track: {c['track']} | L-T-P-J-S-C: {c['ltpjsc']} | {c['source_file']} pp.{c['page_start']}-{c['page_end']}"
+                            f"- {c['course_code']} | {c['course_title']} | {c['semester']} | Track: {c['track']} | L-T-P-J-S-C: {c['ltpjsc']} | {c['source_file']} p.{c['page_start'] or 'not marked'}"
                         )
             for c in intent["matched_courses"]:
                 if c["course_code"] not in seen_c:
@@ -418,7 +418,7 @@ class ERDocsRAG:
         for i, r in enumerate(results, 1):
             ch = r.chunk
             header = (
-                f"[EXCERPT {i} | File: {ch['source_file']} | Page: {ch['page']} | "
+                f"[EXCERPT {i} | File: {ch['source_file']} | Page: {ch['page'] or 'not marked'} | "
                 f"Semester: {ch['semester']} | Section: {ch['section']}"
             )
             if ch["course_code"]:
@@ -446,7 +446,7 @@ class ERDocsRAG:
 
         for r_idx, r in enumerate(results[:5]):
             ch = r.chunk
-            cite = f"`{ch['source_file']}`, p.{ch['page']}"
+            cite = f"`{ch['source_file']}`, p.{ch['page']}" if ch.get('page') is not None else f"`{ch['source_file']}`, page not marked"
             txt = ch["text"]
 
             # Build logical segments: keep markdown table rows intact, group prose lines into sentences/paragraphs
@@ -536,7 +536,7 @@ class ERDocsRAG:
                         rows.append(
                             f"| {course['course_code']} | {course['course_title']} | "
                             f"{course.get('track', 'Curriculum')} | {course.get('ltpjsc') or '—'} | "
-                            f"{course.get('page_start', '?')} |"
+                            f"{course.get('page_start') or 'not marked'} |"
                         )
                     return "\n".join(rows)
             return "I could not find this in syllabus.md."
@@ -560,7 +560,7 @@ class ERDocsRAG:
             parts.append(
                 f"**`{course['course_code']}` — {course['course_title']}** "
                 f"({course.get('semester', 'Semester not identified')} • {course.get('track', 'Course')}{ltp})"
-                f"  \n*Source: `syllabus.md`, Page {course.get('page_start', '?')}*"
+                f"  \n*Source: `syllabus.md`, Page {course.get('page_start') or 'not marked'}*"
             )
 
         module = re.search(r"\bmodule\s*[-:]?\s*([1-6]|i{1,3}|iv|vi|v)\b", query, re.I)
@@ -578,7 +578,7 @@ class ERDocsRAG:
                 if found:
                     parts.append(
                         f"{found.group(1).strip()}\n"
-                        f"*Source: `syllabus.md`, Page {result.chunk['page']}*"
+                        f"*Source: `syllabus.md`, Page {result.chunk['page'] or 'not marked'}*"
                     )
                     return "\n\n".join(parts)
 
@@ -590,7 +590,7 @@ class ERDocsRAG:
         snippet = top["text"][:1100].strip()
         return (
             (("\n\n".join(parts) + "\n\n") if parts else "")
-            + f"{snippet}\n\n*Source: `syllabus.md`, Page {top['page']}*"
+            + f"{snippet}\n\n*Source: `syllabus.md`, Page {top['page'] or 'not marked'}*"
         )
 
     def synthesize_gemini(
