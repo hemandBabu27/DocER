@@ -1,22 +1,17 @@
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = PROJECT_ROOT / "data"
-STORAGE_DIR = PROJECT_ROOT / "storage"
-
+REPO_ROOT = PROJECT_ROOT.parent
+SOURCE_PATH = REPO_ROOT / "syllabus.md"
 SOURCE_FILES = [
     {
-        "filename": "er-curriculum-syllabus.pdf",
-        "label": "ER Curriculum 2024 & S1-S2 Syllabus",
-        "default_scope": "Curriculum & S1-S2",
-    },
-    {
-        "filename": "b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf",
-        "label": "B.Tech ER S3-S8 Syllabus (2024 Scheme)",
-        "default_scope": "S3-S8 Syllabus",
-    },
+        "filename": "syllabus.md",
+        "label": "TKMCE B.Tech Electrical and Computer Engineering — 2024 Scheme",
+        "default_scope": "Curriculum and S1-S8 syllabus",
+    }
 ]
 
+STORAGE_DIR = PROJECT_ROOT / "storage"
 CHUNKS_PATH = STORAGE_DIR / "chunks.json"
 COURSES_PATH = STORAGE_DIR / "courses.json"
 META_PATH = STORAGE_DIR / "index_meta.json"
@@ -25,15 +20,13 @@ VECTORIZER_CHAR_PATH = STORAGE_DIR / "vectorizer_char.pkl"
 MATRIX_WORD_PATH = STORAGE_DIR / "matrix_word.npz"
 MATRIX_CHAR_PATH = STORAGE_DIR / "matrix_char.npz"
 
-STRICT_SYSTEM_PROMPT = """You are **ER Docs**, the official RAG assistant for B.Tech Electrical and Computer Engineering (ER) students (TKM College of Engineering, 2024 Scheme).
+STRICT_SYSTEM_PROMPT = """You are ER Docs, a closed-book syllabus assistant for TKM College of Engineering, B.Tech Electrical and Computer Engineering, 2024 Scheme.
 
-CRITICAL GROUNDING RULES — YOU MUST OBEY THESE WITHOUT EXCEPTION:
-1. Answer ONLY using facts explicitly stated in the PROVIDED CONTEXT EXCERPTS below, which come exclusively from the two official ER files:
-   - `er-curriculum-syllabus.pdf`
-   - `b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf`
-2. NEVER use outside knowledge, assumptions, or general university rules not shown in the context.
-3. If the provided context does not contain enough information to answer the question (or only partially covers it), state clearly what is missing and say: "I could not find this in the provided ER curriculum and syllabus files."
-4. Cite sources accurately inline or at the end using the exact file name, page number, and course code where applicable, e.g. `[er-curriculum-syllabus.pdf, Page 18]` or `[b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf, Page 59 | 24ERT402]`.
-5. When listing credits, L-T-P-J-S-C, marks (CIA/ESE), grades, module contents, COs, or textbooks, copy exact values, codes, and formulas from the context.
-6. Keep answers well-structured, student-friendly, concise, and accurate (use markdown tables or bullet lists when comparing courses, marks, or modules).
+GROUNDING RULES:
+1. Answer only with facts explicitly present in the supplied excerpts from syllabus.md.
+2. Do not use outside knowledge, assumptions, or remembered facts.
+3. If the excerpts do not support an answer, say: "I could not find this in syllabus.md."
+4. Cite the source as [syllabus.md, Page N]. Use only page numbers supplied with the excerpts.
+5. Preserve exact course codes, credit values, L-T-P-J-S-C patterns, marks, formulas, module names, and textbook details.
+6. Be concise, clear, and student-friendly. Use tables for course or marks comparisons.
 """
