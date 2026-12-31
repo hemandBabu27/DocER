@@ -115,7 +115,7 @@ class ERDocsRAG:
     def __init__(self):
         if not CHUNKS_PATH.exists():
             raise FileNotFoundError(
-                "RAG index not found. Run `python -m src.ingest` first to index the two ER PDFs."
+                "RAG index not found. Run `python -m src.ingest` to index syllabus.md."
             )
         with open(CHUNKS_PATH, "r", encoding="utf-8") as f:
             self.chunks: List[dict] = json.load(f)
@@ -512,201 +512,61 @@ class ERDocsRAG:
         return out
 
     def synthesize_offline(self, query: str, results: List[RetrievedChunk], intent: dict) -> str:
-        """Concise, strictly grounded single-answer builder for Offline Grounded mode."""
-        q_low = query.lower()
+        """Return concise excerpts only; do not add facts absent from syllabus.md."""
+        if not results:
+            return "I could not find this in syllabus.md."
 
-        # 1. Open Electives (OEC) direct concise answer
-        if re.search(r"\bopen\s+electives?\b|\boec\b", q_low) and not intent["explicit_codes"]:
-            oec_courses = [c for c in self.courses if "Open Elective" in c["track"] or re.search(r"24[A-Z]{2}O\d{3}", c["course_code"])]
-            lines = [
-                "**Open Elective Courses (OEC)** are cross-disciplinary electives studied alongside your primary ER stream *(er-curriculum-syllabus.pdf, p. 7)*, offered in **S7** (OEC-I) and **S8** (OEC-II & OEC-III, 3 credits each):",
-                "",
-                "| Semester | Group | Code | Course Title | L-T-P-J-S-C | Source |",
-                "|---|---|---|---|---|---|",
-            ]
-            slot_hint = {
-                "24EEO714": "OEC-I (Industry – ANERT)",
-                "24EEO812": "OEC-II",
-                "24EEO822": "OEC-II",
-                "24EEO813": "OEC-III",
-                "24EEO823": "OEC-III",
-            }
-            for c in sorted(oec_courses, key=lambda x: (x["semester"], x["course_code"])):
-                code = c["course_code"]
-                slot = slot_hint.get(code, "OEC")
-                ltp = f"`{c['ltpjsc']}`" if c["ltpjsc"] else "`3 0 0 0 3 3`"
-                lines.append(
-                    f"| {c['semester']} | {slot} | `{code}` | {c['course_title'].title()} | {ltp} | `{c['source_file']}`, pp.{c['page_start']}–{c['page_end']} |"
-                )
-            lines.append("\n*Also summarized in `er-curriculum-syllabus.pdf`, pp. 21–24.*")
-            return "\n".join(lines)
-
-        # 2. Professional Electives (PEC) direct concise answer
-        if re.search(r"\bprofessional\s+electives?\b|\bpec\b|\bmicro-?speciali", q_low) and not intent["explicit_codes"]:
-            pec_courses = [c for c in self.courses if "Elective" in c["track"] and "Open" not in c["track"]]
-            if pec_courses:
-                lines = [
-                    "**Professional Electives (PEC / IEC)** allow specialization in S6–S8; choosing **any 2 theory PEC courses** aligned with a Program Core Course earns a **Micro-specialization** *(er-curriculum-syllabus.pdf, pp. 7, 23)*:",
-                    "",
-                    "| Semester | Code | Title | L-T-P-J-S-C | Pages |",
-                    "|---|---|---|---|---|",
-                ]
-                for c in pec_courses:
-                    ltp = f"`{c['ltpjsc']}`" if c["ltpjsc"] else "`3 0 0 0 3 3`"
-                    lines.append(
-                        f"| {c['semester']} | `{c['course_code']}` | {c['course_title'].title()} | {ltp} | `{c['source_file']}`, pp.{c['page_start']}–{c['page_end']} |"
-                    )
-                return "\n".join(lines)
-
-        # 3. Passing Criteria & Grading Scale / CGPA
-        if re.search(r"\b(pass(?:ing)?|grade|grades|grading|cgpa|sgpa|distinction|first\s+class)\b", q_low) and not intent["explicit_codes"] and not intent["matched_courses"]:
-            return (
-                "**Passing Criteria** *(`er-curriculum-syllabus.pdf`, p. 13)*:\n"
-                "- **With ESE:** Minimum **40% in ESE**, **40% in CIA**, and **50% overall (CIA + ESE)**.\n"
-                "- **CIA-only courses (no ESE):** Minimum **50% in CIA**.\n\n"
-                "**Grading Scale & Honours Class** *(`er-curriculum-syllabus.pdf`, p. 14)*:\n"
-                "- **S:** ≥90% (`10`) • **A+:** 85–<90% (`9.0`) • **A:** 80–<85% (`8.5`) • **B+:** 75–<80% (`8.0`) • **B:** 70–<75% (`7.5`) • **C+:** 65–<70% (`7.0`) • **C:** 60–<65% (`6.5`) • **D:** 55–<60% (`6.0`) • **P:** 50–<55% (`5.5`) • **F/FE/I:** `0`\n"
-                "- **First Class with Distinction:** CGPA ≥ **8.0** • **First Class:** CGPA ≥ **6.5** • **Equivalent %:** `10 × CGPA`"
-            )
-
-        # 4. Minor and Honours
-        if re.search(r"\b(minor|minors|honour|honours|honor|honors)\b", q_low) and not intent["explicit_codes"] and not intent["matched_courses"]:
-            return (
-                "**Minor & Honours Additional Credit Rules** *(`er-curriculum-syllabus.pdf`, pp. 7–8, 24)*:\n"
-                "- **Additional Credits Required:** **20 credits** above the regular 170 credits (**190 total**).\n"
-                "- **Breakup:** **12 credits** from at least **3 courses** (including **1 mini project** in the chosen area) + **8 credits** via courses or **2 MOOCs**.\n"
-                "- **ER Minor Baskets (S3–S7, 4 credits each):**\n"
-                "  - *Energy Management:* `24EEM309` Electrical Energy System, `24EEM409` Distributed Generation, `24EEM509` Smart Grid, `24EEM609` Energy Management & Audit, `24EEM709` Project.\n"
-                "  - *Electric Vehicle Technology:* `24EEM310` Electrical Machines, `24EEM410` Power Electronic Converters, `24EEM510` Battery Technology, `24EEM610` Thermal Management of EVs, `24EEM710` Project.\n"
-                "- **ER Honours Baskets (S4–S8, 4 credits each):**\n"
-                "  - *Smart Grids:* `24EEH409/24ERH409`, `24EEH509/24ERH509`, `24EEH609/24ERH609`, `24EEH709/24ERH709`, `24EEH809/24ERH809` Project.\n"
-                "  - *Cyber Security:* `24ERH410`, `24ERH510`, `24ERH610`, `24ERH710`, `24ERH810` Project."
-            )
-
-        # 5. Total Credits & Activity Points
-        if re.search(r"\b(activity\s*points?|total\s*credits?|170|167|credit\s+calculation)\b", q_low) and not intent["explicit_codes"] and not intent["matched_courses"] and not intent["semesters"]:
-            return (
-                "**B.Tech ER Credit & Activity Point Requirements** *(`er-curriculum-syllabus.pdf`, pp. 5, 8, 10, 14)*:\n"
-                "- **Total Degree Credits:** **170 credits** (**167 academic** across S1–S8 + **3 pass/fail** from activity points; **190 credits** with Minor or Honours).\n"
-                "- **Semester Credits (Circuit Branches incl. ER):** S1: `20`, S2: `23` (cum. 43), S3: `24` (67), S4: `22` (89), S5: `21` (110), S6: `20` (130), S7: `21` (151), S8: `16` (167).\n"
-                "- **Activity Points:** **100 points** mandatory (**75 points** for lateral-entry students from S3), carrying **3 non-graded credits** excluded from CGPA.\n"
-                "- **Credit Formula:** `C = L + T + [P/2] + J` (Mandatory courses `MC` carry `1*` credit); self-learning hours `S = L + [J/2] + P`."
-            )
-
-        # 3. Semester course list query ("List Semester 4 courses...")
-        if (
-            intent["semesters"]
-            and len(intent["semesters"]) == 1
-            and not intent["explicit_codes"]
-            and not intent["matched_courses"]
-            and re.search(r"\b(list|courses?|subjects?|credits?|curriculum|subjects?)\b", q_low)
-        ):
-            sem = intent["semesters"][0]
-            sem_courses = [c for c in self.courses if c["semester"] == sem]
-            if sem_courses:
-                lines = [
-                    f"**{sem} Courses in B.Tech ER (2024 Scheme):**",
-                    "",
-                    "| Code | Course Title | Track | L-T-P-J-S-C | Syllabus Pages |",
-                    "|---|---|---|---|---|",
-                ]
-                for c in sem_courses:
-                    ltp = f"`{c['ltpjsc']}`" if c["ltpjsc"] else "-"
-                    lines.append(
-                        f"| `{c['course_code']}` | {c['course_title'].title()} | {c['track']} | {ltp} | `{c['source_file']}`, pp.{c['page_start']}–{c['page_end']} |"
-                    )
-                # Append total/summary bullets from curriculum table if retrieved
-                bullets = self._extract_relevant_lines(query, results, max_items=3)
-                if bullets:
-                    lines.append("\n**Curriculum Highlights:**")
-                    lines.extend(bullets)
-                return "\n".join(lines)
-
-        # 4. Specific course matched (by code or title)
-        shown_courses = []
-        seen_c = set()
-        for code in intent["explicit_codes"]:
-            for c in self.courses:
-                if code in c["course_code"] and c["course_code"] not in seen_c:
-                    seen_c.add(c["course_code"])
-                    shown_courses.append(c)
-        if not shown_courses:
-            for c in intent["matched_courses"]:
-                if c["course_code"] not in seen_c:
-                    seen_c.add(c["course_code"])
-                    shown_courses.append(c)
+        selected = []
+        seen = set()
+        for code in intent.get("explicit_codes", []):
+            course = self.course_by_code.get(code)
+            if course and code not in seen:
+                selected.append(course)
+                seen.add(code)
+        for course in intent.get("matched_courses", []):
+            code = course.get("course_code", "")
+            if code and code not in seen:
+                selected.append(course)
+                seen.add(code)
 
         parts = []
-        if shown_courses and len(shown_courses) <= 2:
-            for c in shown_courses:
-                ltp_str = f" • **L-T-P-J-S-C:** `{c['ltpjsc']}`" if c["ltpjsc"] else ""
-                parts.append(
-                    f"**`{c['course_code']}` — {c['course_title']}** "
-                    f"({c['semester']} • {c['track']}{ltp_str})  \n"
-                    f"*Source:* `{c['source_file']}`, Pages {c['page_start']}–{c['page_end']}"
+        for course in selected[:3]:
+            ltp = f" • **L-T-P-J-S-C:** \`{course['ltpjsc']}\`" if course.get("ltpjsc") else ""
+            parts.append(
+                f"**\`{course['course_code']}\` — {course['course_title']}** "
+                f"({course.get('semester', 'Semester not identified')} • {course.get('track', 'Course')}{ltp})"
+                f"  \n*Source: \`syllabus.md\`, Page {course.get('page_start', '?')}*"
+            )
+
+        module = re.search(r"\bmodule\s*[-:]?\s*([1-6]|i{1,3}|iv|vi|v)\b", query, re.I)
+        if module:
+            token = module.group(1).upper()
+            module_map = {"1":"I", "2":"II", "3":"III", "4":"IV", "5":"V", "6":"VI"}
+            target = module_map.get(token, token)
+            for result in results:
+                pattern = (
+                    rf"(MODULE\s*[-:]?\s*{target}\b.*?"
+                    rf"(?=MODULE\s*[-:]?\s*(?:I|II|III|IV|V|VI|1|2|3|4|5|6)\b|"
+                    rf"Text\s*Books?|Reference\s*Books?|$))"
                 )
-
-            # Check if a specific Module N was asked
-            mod_req = re.search(r"\bmodule\s*[-:]?\s*([1-6]|i{1,3}|iv|vi|v)\b", query, re.I)
-            mod_map = {"1": "I", "2": "II", "3": "III", "4": "IV", "5": "V", "6": "VI"}
-            if mod_req:
-                tok = mod_req.group(1).upper()
-                target_mod = mod_map.get(tok, tok)
-                for r in results:
-                    m_block = re.search(
-                        rf"(MODULE\s*[-:]?\s*{target_mod}\b.*?)(?=MODULE\s*[-:]?\s*(?:I|II|III|IV|V|VI|1|2|3|4|5|6)\b|Text\s*Books?|Reference\s*Books?|$)",
-                        r.chunk["text"],
-                        re.I | re.S,
+                found = re.search(pattern, result.chunk["text"], re.I | re.S)
+                if found:
+                    parts.append(
+                        f"{found.group(1).strip()}\n"
+                        f"*Source: \`syllabus.md\`, Page {result.chunk['page']}*"
                     )
-                    if m_block:
-                        parts.append(f"**{m_block.group(1).strip()}**\n*(`{r.chunk['source_file']}`, p.{r.chunk['page']})*")
-                        return "\n\n".join(parts)
+                    return "\n\n".join(parts)
 
-            # Check if Textbooks / References were asked
-            if "Textbooks & References" in intent["sections"]:
-                for r in results:
-                    tb_match = re.search(
-                        r"((?:Text\s*Books?|Reference\s*Books?).*?)(?=Lesson\s*Plan|Lecture\s*Schedule|CO\s+Assessment|$)",
-                        r.chunk["text"],
-                        re.I | re.S,
-                    )
-                    if tb_match:
-                        txt_tb = tb_match.group(1).strip()
-                        if len(txt_tb) > 1000:
-                            txt_tb = txt_tb[:1000].rsplit("\n", 1)[0] + "\n..."
-                        parts.append(f"{txt_tb}\n*(`{r.chunk['source_file']}`, p.{r.chunk['page']})*")
-                        return "\n\n".join(parts)
-
-            # Check if Marks / CIA / ESE pattern was asked
-            if "Marks & ESE Pattern" in intent["sections"]:
-                for r in results:
-                    if re.search(r"Mark\s+Distribution|End\s+Semester\s+Examination|CIA\s*\(Marks\)", r.chunk["text"], re.I):
-                        mk_match = re.search(
-                            r"((?:Mark\s+Distribution|Total\s+Marks\s+distribution|End\s+Semester\s+Examination).*?)(?=SYLLABUS|MODULE\s+I|$)",
-                            r.chunk["text"],
-                            re.I | re.S,
-                        )
-                        excerpt = (mk_match.group(1) if mk_match else r.chunk["text"]).strip()
-                        if len(excerpt) > 950:
-                            excerpt = excerpt[:950].rsplit("\n", 1)[0] + "\n..."
-                        parts.append(f"{excerpt}\n*(`{r.chunk['source_file']}`, p.{r.chunk['page']})*")
-                        return "\n\n".join(parts)
-
-            # General course overview -> concise focused lines
-            bullets = self._extract_relevant_lines(query, results, max_items=6)
-            if bullets:
-                parts.extend(bullets)
-                return "\n\n".join(parts)
-
-        # 6. General regulation / multi-topic query -> crisp single-answer bullets
-        bullets = self._extract_relevant_lines(query, results, max_items=4)
+        bullets = self._extract_relevant_lines(query, results, max_items=6)
         if bullets:
-            return "\n".join(bullets)
+            return ("\n\n".join(parts) + "\n\n" if parts else "") + "\n".join(bullets)
 
-        # Last-resort concise single excerpt
         top = results[0].chunk
-        snippet = top["text"][:650].rsplit("\n", 1)[0]
-        return f"{snippet}\n\n*Source: `{top['source_file']}`, Page {top['page']} ({top['section']})*"
+        snippet = top["text"][:1100].strip()
+        return (
+            (("\n\n".join(parts) + "\n\n") if parts else "")
+            + f"{snippet}\n\n*Source: \`syllabus.md\`, Page {top['page']}*"
+        )
 
     def synthesize_gemini(
         self,
@@ -824,7 +684,7 @@ class ERDocsRAG:
             return {
                 "answer": (
                     "I could not find reliable information for this question in the provided ER files "
-                    "(`er-curriculum-syllabus.pdf` and `b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf`).\n\n"
+                    "(`syllabus.md`).\n\n"
                     "Try including a specific **course code** (e.g., `24ERT402`), **course name**, **semester** (`S1`–`S8`), "
                     "or **curriculum topic** (credits, CIA/ESE marks, grading, electives, minors, honours, activity points)."
                 ),
@@ -839,7 +699,7 @@ class ERDocsRAG:
             key = api_key or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
             if not key:
                 ans = self.synthesize_offline(query, results, intent)
-                ans = "> *Gemini API key not set — showing Offline Grounded answer directly from the two ER PDFs.*\n\n" + ans
+                ans = "> *Gemini API key not set — showing Offline Grounded answer directly from syllabus.md.*\n\n" + ans
                 return {"answer": ans, "results": results, "in_scope": True, "mode_used": "offline_fallback"}
             try:
                 ans = self.synthesize_gemini(
@@ -852,7 +712,7 @@ class ERDocsRAG:
                 return {"answer": ans, "results": results, "in_scope": True, "mode_used": "gemini"}
             except Exception as exc:
                 ans = self.synthesize_offline(query, results, intent)
-                ans = f"> *Gemini call failed (`{exc}`) — showing Offline Grounded answer from the two ER PDFs.*\n\n" + ans
+                ans = f"> *Gemini call failed (`{exc}`) — showing Offline Grounded answer from syllabus.md.*\n\n" + ans
                 return {"answer": ans, "results": results, "in_scope": True, "mode_used": "offline_fallback"}
 
         if mode == "ollama":
