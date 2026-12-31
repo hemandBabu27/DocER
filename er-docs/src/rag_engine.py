@@ -514,6 +514,27 @@ class ERDocsRAG:
     def synthesize_offline(self, query: str, results: List[RetrievedChunk], intent: dict) -> str:
         """Return concise excerpts only; do not add facts absent from syllabus.md."""
         if not results:
+            if (
+                intent.get("semesters")
+                and len(intent["semesters"]) == 1
+                and re.search(r"\b(list|courses?|subjects?|credits?|curriculum)\b", query, re.I)
+            ):
+                sem = intent["semesters"][0]
+                sem_courses = [c for c in self.courses if c.get("semester") == sem]
+                if sem_courses:
+                    rows = [
+                        f"**{sem} courses listed in syllabus.md:**",
+                        "",
+                        "| Course code | Course title | Category | L-T-P-J-S-C | Page |",
+                        "|---|---|---|---|---|",
+                    ]
+                    for course in sem_courses:
+                        rows.append(
+                            f"| {course['course_code']} | {course['course_title']} | "
+                            f"{course.get('track', 'Curriculum')} | {course.get('ltpjsc') or '—'} | "
+                            f"{course.get('page_start', '?')} |"
+                        )
+                    return "\n".join(rows)
             return "I could not find this in syllabus.md."
 
         selected = []
@@ -661,7 +682,7 @@ class ERDocsRAG:
             and len(intent["semesters"]) == 1
             and not intent["explicit_codes"]
             and not intent["matched_courses"]
-            and re.search(r"\\b(list|courses?|subjects?|credits?|curriculum)\\b", query, re.I)
+            and re.search(r"\b(list|courses?|subjects?|credits?|curriculum)\b", query, re.I)
         ):
             sem_courses = [c for c in self.courses if c["semester"] == intent["semesters"][0]]
             if sem_courses:
@@ -726,7 +747,7 @@ class ERDocsRAG:
                 return {"answer": ans, "results": results, "in_scope": True, "mode_used": "ollama"}
             except Exception as exc:
                 ans = self.synthesize_offline(query, results, intent)
-                ans = f"> *Ollama unavailable (`{exc}`) — showing Offline Grounded answer from the two ER PDFs.*\n\n" + ans
+                ans = f"> *Ollama unavailable (`{exc}`) — showing Offline Grounded answer from syllabus.md.*\n\n" + ans
                 return {"answer": ans, "results": results, "in_scope": True, "mode_used": "offline_fallback"}
 
         ans = self.synthesize_offline(query, results, intent)
