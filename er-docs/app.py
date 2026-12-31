@@ -29,7 +29,7 @@ st.markdown(
 
 
 @st.cache_resource(show_spinner="Opening ER Docs...")
-def load_rag(_index_stamp: float) -> ERDocsRAG:
+def load_rag(index_stamp: float) -> ERDocsRAG:
     if not SOURCE_PATH.exists():
         raise FileNotFoundError(f"Missing syllabus source: {SOURCE_PATH}")
     if not META_PATH.exists() or not CHUNKS_PATH.exists() or SOURCE_PATH.stat().st_mtime > META_PATH.stat().st_mtime:
