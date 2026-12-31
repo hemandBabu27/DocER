@@ -708,7 +708,7 @@ class ERDocsRAG:
         if not is_in_scope or not results:
             return {
                 "answer": (
-                    "I could not find reliable information for this question in the provided ER files "
+                    "I could not find reliable information for this question in "
                     "(`syllabus.md`).\n\n"
                     "Try including a specific **course code** (e.g., `24ERT402`), **course name**, **semester** (`S1`–`S8`), "
                     "or **curriculum topic** (credits, CIA/ESE marks, grading, electives, minors, honours, activity points)."
