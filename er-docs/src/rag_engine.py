@@ -805,12 +805,12 @@ class ERDocsRAG:
             and len(intent["semesters"]) == 1
             and not intent["explicit_codes"]
             and not intent["matched_courses"]
-            and re.search(r"\b(list|courses?|subjects?|credits?|curriculum)\b", query, re.I)
+            and re.search(r"\b(list|courses?|subjects?|credits?|curriculum|count|number|many)\b", effective_query, re.I)
         )
         if is_s3_catalogue_question or is_general_semester_catalogue_question:
             sem_courses = [c for c in self.courses if c["semester"] == intent["semesters"][0]]
             if sem_courses:
-                answer = self.synthesize_offline(query, [], intent)
+                answer = self.synthesize_offline(effective_query, [], intent)
                 return {
                     "answer": answer,
                     "results": [],
