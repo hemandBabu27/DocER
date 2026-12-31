@@ -31,6 +31,20 @@ class TestERDocsRAG(unittest.TestCase):
         self.assertIn("24ERT401", result["answer"])
         self.assertIn("24ERT402", result["answer"])
 
+    def test_s3_course_queries_return_same_canonical_table(self):
+        queries = ("S3 courses", "S3 credits", "total courses in S3")
+        answers = [self.rag.answer_question(q) for q in queries]
+        self.assertTrue(all(result["in_scope"] for result in answers))
+        self.assertEqual(answers[0]["answer"], answers[1]["answer"])
+        self.assertEqual(answers[1]["answer"], answers[2]["answer"])
+        for code in (
+            "24EEM310", "24ERJ303", "24ERP304", "24ERT305",
+            "24ESP307", "24EST332", "24HUT310", "24MAP301",
+        ):
+            self.assertIn(code, answers[0]["answer"])
+        self.assertIn("**S3 courses listed in syllabus.md:**", answers[0]["answer"])
+        self.assertIn("| Course code | Course name |", answers[0]["answer"])
+
     def test_s6_course_list_is_filtered_and_title_cased(self):
         result = self.rag.answer_question("List S6 courses")
         self.assertTrue(result["in_scope"])
