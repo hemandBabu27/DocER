@@ -11,7 +11,6 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from .config import (
     CHUNKS_PATH,
     COURSES_PATH,
-    DATA_DIR,
     MATRIX_CHAR_PATH,
     MATRIX_WORD_PATH,
     META_PATH,
