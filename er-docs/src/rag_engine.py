@@ -348,7 +348,11 @@ class ERDocsRAG:
             kw_ratio = kw_hits / max(len(raw_q_tokens), 1) if raw_q_tokens else 0.0
 
             has_course_match = bool(
-                best.chunk["course_code"] and any(c in best.chunk["course_code"] for c in matched_course_codes)
+                any(
+                    code in best.chunk.get("course_code", "")
+                    or code in best.chunk.get("mentioned_codes", [])
+                    for code in matched_course_codes
+                )
             )
             has_sem_match = bool(
                 intent["semesters"]
