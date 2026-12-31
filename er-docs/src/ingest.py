@@ -5,7 +5,6 @@ from collections import Counter
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-import pymupdf
 from scipy import sparse
 from sklearn.feature_extraction.text import TfidfVectorizer
 
