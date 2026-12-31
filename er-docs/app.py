@@ -2,7 +2,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from src.config import CHUNKS_PATH, META_PATH
+from src.config import CHUNKS_PATH, META_PATH, SOURCE_PATH
 from src.ingest import build_index
 from src.rag_engine import ERDocsRAG
 
@@ -32,7 +32,9 @@ st.markdown(
 
 @st.cache_resource(show_spinner="Opening ER Docs...")
 def load_rag(_index_stamp: float) -> ERDocsRAG:
-    if not CHUNKS_PATH.exists():
+    if not SOURCE_PATH.exists():
+        raise FileNotFoundError(f"Missing syllabus source: {SOURCE_PATH}")
+    if not META_PATH.exists() or not CHUNKS_PATH.exists() or SOURCE_PATH.stat().st_mtime > META_PATH.stat().st_mtime:
         build_index()
     return ERDocsRAG()
 
@@ -65,7 +67,7 @@ def main():
     )
 
     try:
-        stamp = META_PATH.stat().st_mtime if META_PATH.exists() else 0.0
+        stamp = SOURCE_PATH.stat().st_mtime if SOURCE_PATH.exists() else 0.0
         rag = load_rag(stamp)
     except Exception as exc:
         st.error(f"Could not load the ER Docs index: {exc}")
@@ -113,7 +115,7 @@ def main():
                     history=st.session_state.messages[:-1],
                     top_k=6,
                 )
-            answer = response.get("answer", "I could not find an answer in the official ER documents.")
+            answer = response.get("answer", "I could not find an answer in the syllabus.md.")
             st.markdown(answer)
             sources = source_labels(response.get("results", []))
             if sources:
