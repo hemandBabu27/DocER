@@ -218,9 +218,17 @@ class ERDocsRAG:
         ]
         if not prior_user:
             return query
+        # If the follow-up names a new semester, remove the old semester
+        # from the inherited topic so S3 -> "what about S4?" targets S4 only.
+        inherited_topic = prior_user[-1]
+        current_has_semester = any(re.search(pattern, q, re.I) for pattern, _ in SEM_PATTERNS)
+        if current_has_semester:
+            for pattern, _ in SEM_PATTERNS:
+                inherited_topic = re.sub(pattern, " ", inherited_topic, flags=re.I)
+            inherited_topic = " ".join(inherited_topic.split())
         # Keep the latest user topic and the current follow-up; retrieval still
         # ranks evidence against the actual follow-up wording.
-        return f"{prior_user[-1]}\nFollow-up question: {q}"
+        return f"{inherited_topic}\nFollow-up question: {q}".strip()
 
     def expand_query(self, query: str) -> str:
         tokens = re.findall(r"[a-zA-Z0-9]+", query.lower())
@@ -840,7 +848,7 @@ class ERDocsRAG:
                 return {"answer": ans, "results": results, "in_scope": True, "mode_used": "offline_fallback"}
             try:
                 ans = self.synthesize_gemini(
-                    query=query,
+                    query=effective_query,
                     context_str=context_str,
                     api_key=key,
                     model_name=model_name or "gemini-2.5-flash",
@@ -855,7 +863,7 @@ class ERDocsRAG:
         if mode == "ollama":
             try:
                 ans = self.synthesize_ollama(
-                    query=query,
+                    query=effective_query,
                     context_str=context_str,
                     model_name=model_name or "llama3.2",
                     base_url=ollama_url,
