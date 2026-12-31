@@ -102,6 +102,24 @@ SEM_EXPANSIONS = {
 }
 
 
+S6_DISPLAY_CODES = {
+    "24EEM609", "24ERE625", "24ERE664", "24ERP601",
+    "24ERP602", "24ERT603", "24ESP608", "24SPJ607",
+}
+
+
+def format_course_title(title: str) -> str:
+    """Display course names in readable Title Case while preserving common acronyms."""
+    value = str(title or "").strip().title()
+    for old, new in {
+        "Iot": "IoT", "Ai": "AI", "Ii": "II", "Iii": "III",
+        "Iv": "IV", "Ipv": "IPV", "Pv": "PV", "Dc": "DC",
+        "Ac": "AC", "Vlsi": "VLSI", "Rfid": "RFID", "Uav": "UAV",
+    }.items():
+        value = re.sub(rf"\\b{old}\\b", new, value)
+    return value
+
+
 @dataclass
 class RetrievedChunk:
     chunk: dict
@@ -404,13 +422,13 @@ class ERDocsRAG:
                     if code in c["course_code"] and c["course_code"] not in seen_c:
                         seen_c.add(c["course_code"])
                         catalog_lines.append(
-                            f"- {c['course_code']} | {c['course_title']} | {c['semester']} | Track: {c['track']} | L-T-P-J-S-C: {c['ltpjsc']} | {c['source_file']} p.{c['page_start'] or 'not marked'}"
+                            f"- {c['course_code']} | {format_course_title(c['course_title'])} | {c['semester']} | Track: {c['track']} | L-T-P-J-S-C: {c['ltpjsc']} | {c['source_file']} p.{c['page_start'] or 'not marked'}"
                         )
             for c in intent["matched_courses"]:
                 if c["course_code"] not in seen_c:
                     seen_c.add(c["course_code"])
                     catalog_lines.append(
-                        f"- {c['course_code']} | {c['course_title']} | {c['semester']} | Track: {c['track']} | L-T-P-J-S-C: {c['ltpjsc']} | {c['source_file']} p.{c['page_start'] or 'not marked'}"
+                        f"- {c['course_code']} | {format_course_title(c['course_title'])} | {c['semester']} | Track: {c['track']} | L-T-P-J-S-C: {c['ltpjsc']} | {c['source_file']} p.{c['page_start'] or 'not marked'}"
                     )
             if catalog_lines:
                 blocks.append("[MATCHED COURSE METADATA]\n" + "\n".join(catalog_lines))
@@ -525,20 +543,21 @@ class ERDocsRAG:
             ):
                 sem = intent["semesters"][0]
                 sem_courses = [c for c in self.courses if c.get("semester") == sem]
+                if sem == "S6":
+                    by_code = {c.get("course_code"): c for c in self.courses}
+                    sem_courses = [by_code[code] for code in S6_DISPLAY_CODES if code in by_code]
                 if sem_courses:
                     rows = [
                         f"**{sem} courses listed in syllabus.md:**",
                         "",
-                        "| Course code | Course title | Category | L-T-P-J-S-C | Page |",
-                        "|---|---|---|---|---|",
+                        "| Course code | Course name |",
+                        "|---|---|",
                     ]
-                    for course in sem_courses:
+                    for course in sorted(sem_courses, key=lambda c: c["course_code"]):
                         rows.append(
-                            f"| {course['course_code']} | {course['course_title']} | "
-                            f"{course.get('track', 'Curriculum')} | {course.get('ltpjsc') or '—'} | "
-                            f"{course.get('page_start') or 'not marked'} |"
+                            f"| {course['course_code']} | {format_course_title(course['course_title'])} |"
                         )
-                    return "\n".join(rows)
+                    return "\\n".join(rows)
             return "I could not find this in syllabus.md."
 
         selected = []
@@ -558,7 +577,7 @@ class ERDocsRAG:
         for course in selected[:3]:
             ltp = f" • **L-T-P-J-S-C:** `{course['ltpjsc']}`" if course.get("ltpjsc") else ""
             parts.append(
-                f"**`{course['course_code']}` — {course['course_title']}** "
+                f"**`{course['course_code']}` — {format_course_title(course['course_title'])}** "
                 f"({course.get('semester', 'Semester not identified')} • {course.get('track', 'Course')}{ltp})"
                 f"  \n*Source: `syllabus.md`, Page {course.get('page_start') or 'not marked'}*"
             )
