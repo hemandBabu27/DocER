@@ -363,11 +363,13 @@ def extract_all_pages() -> Tuple[List[dict], List[dict]]:
         # Course codes in curriculum tables are also useful for lookup even
         # when the detailed syllabus section is not present in this page.
         for row in re.finditer(
-            r"\|\s*\d+\s*\|[^|\n]*\|\s*(24[A-Z]{2,4}\d{3})\s*\|[^|\n]*\|\s*([^|\n]+)",
+            r"\|\s*\d+\s*\|[^|\n]*\|\s*(24[A-Z]{2,4}\d{3})\s*\|\s*([^|\n]+)\|\s*([^|\n]+)",
             cleaned, re.I
         ):
             code = row.group(1).upper()
-            title = re.sub(r"<[^>]+>", " ", row.group(2))
+            category = re.sub(r"<[^>]+>", " ", row.group(2))
+            category = re.sub(r"\s+", " ", category).strip(" *")
+            title = re.sub(r"<[^>]+>", " ", row.group(3))
             title = re.sub(r"\s+", " ", title).strip(" *")
             if code not in courses_map and title:
                 sem = infer_sem_from_code(code) or current_semester
@@ -375,7 +377,7 @@ def extract_all_pages() -> Tuple[List[dict], List[dict]]:
                     "course_code": code,
                     "course_title": title,
                     "semester": sem,
-                    "track": "Curriculum",
+                    "track": category or "Curriculum",
                     "ltpjsc": "",
                     "source_file": "syllabus.md",
                     "page_start": page_num,
