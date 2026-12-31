@@ -37,6 +37,19 @@ def load_rag(index_stamp: float) -> ERDocsRAG:
     return ERDocsRAG()
 
 
+def get_gemini_api_key():
+    """Read an optional Gemini key from environment or Streamlit secrets."""
+    import os
+
+    key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+    if key:
+        return key
+    try:
+        return st.secrets.get("GEMINI_API_KEY") or st.secrets.get("GOOGLE_API_KEY")
+    except Exception:
+        return None
+
+
 def source_labels(results):
     labels = []
     seen = set()
@@ -106,13 +119,16 @@ def main():
 
         with st.chat_message("assistant"):
             with st.spinner("Finding the answer..."):
+                api_key = get_gemini_api_key()
                 response = rag.answer_question(
                     query=prompt.strip(),
-                    mode="offline",
+                    mode="gemini" if api_key else "offline",
+                    api_key=api_key,
+                    model_name="gemini-2.5-flash",
                     semester_filter=None,
                     course_filter=None,
                     history=st.session_state.messages[:-1],
-                    top_k=6,
+                    top_k=10,
                 )
             answer = response.get("answer", "I could not find an answer in the syllabus.md.")
             st.markdown(answer)
