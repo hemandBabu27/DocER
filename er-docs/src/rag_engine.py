@@ -531,11 +531,11 @@ class ERDocsRAG:
 
         parts = []
         for course in selected[:3]:
-            ltp = f" • **L-T-P-J-S-C:** \`{course['ltpjsc']}\`" if course.get("ltpjsc") else ""
+            ltp = f" • **L-T-P-J-S-C:** `{course['ltpjsc']}`" if course.get("ltpjsc") else ""
             parts.append(
-                f"**\`{course['course_code']}\` — {course['course_title']}** "
+                f"**`{course['course_code']}` — {course['course_title']}** "
                 f"({course.get('semester', 'Semester not identified')} • {course.get('track', 'Course')}{ltp})"
-                f"  \n*Source: \`syllabus.md\`, Page {course.get('page_start', '?')}*"
+                f"  \n*Source: `syllabus.md`, Page {course.get('page_start', '?')}*"
             )
 
         module = re.search(r"\bmodule\s*[-:]?\s*([1-6]|i{1,3}|iv|vi|v)\b", query, re.I)
@@ -553,7 +553,7 @@ class ERDocsRAG:
                 if found:
                     parts.append(
                         f"{found.group(1).strip()}\n"
-                        f"*Source: \`syllabus.md\`, Page {result.chunk['page']}*"
+                        f"*Source: `syllabus.md`, Page {result.chunk['page']}*"
                     )
                     return "\n\n".join(parts)
 
@@ -565,7 +565,7 @@ class ERDocsRAG:
         snippet = top["text"][:1100].strip()
         return (
             (("\n\n".join(parts) + "\n\n") if parts else "")
-            + f"{snippet}\n\n*Source: \`syllabus.md\`, Page {top['page']}*"
+            + f"{snippet}\n\n*Source: `syllabus.md`, Page {top['page']}*"
         )
 
     def synthesize_gemini(
