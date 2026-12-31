@@ -56,6 +56,40 @@ SECTION_HINTS = [
     (r"\b(?:elective|pec|oec|iec|micro-?speciali[sz]ation|minor|honours?|honors?|basket)\b", "Electives / Minors / Honours"),
 ]
 
+QUERY_SYNONYMS = {
+    "subject": "course subject paper",
+    "papers": "courses subjects course",
+    "paper": "course subject",
+    "credits": "credit course credit value",
+    "credit": "credits course credit value",
+    "marks": "mark cia ese assessment evaluation",
+    "internal": "cia continuous internal assessment",
+    "external": "ese end semester examination",
+    "final exam": "end semester examination ese",
+    "final": "end semester examination",
+    "attendance": "minimum attendance eligibility",
+    "book": "textbook reference book",
+    "books": "textbooks reference books",
+    "reference": "reference books textbook",
+    "topic": "topics syllabus module content",
+    "topics": "syllabus modules content",
+    "unit": "module syllabus content",
+    "units": "modules syllabus content",
+    "lab": "laboratory practical experiments",
+    "practical": "laboratory lab experiments",
+    "teacher": "faculty instructor",
+    "faculty": "teacher instructor",
+    "grade": "grading grade point cgpa sgpa",
+    "gpa": "cgpa sgpa grade point average",
+    "pass": "passing minimum marks eligibility",
+    "failed": "failure supplementary examination",
+    "arrear": "supplementary examination failed course",
+    "backlog": "supplementary examination failed course",
+    "elective": "professional elective open elective industry elective",
+    "minor": "minor in engineering",
+    "honours": "honors btech honors",
+}
+
 ABBREV_EXPANSIONS = {
     "dbms": "database management systems",
     "os": "operating systems",
@@ -164,18 +198,44 @@ class ERDocsRAG:
             tokens = [t for t in title_clean.split() if len(t) >= 3 and t not in STOPWORDS]
             self._course_match_index.append((c, title_clean.strip(), set(tokens)))
 
+    def resolve_followup_query(self, query: str, history: Optional[List[dict]] = None) -> str:
+        """Resolve short follow-ups using recent chat without overriding a complete question."""
+        if not history:
+            return query
+        q = query.strip()
+        words = re.findall(r"[a-zA-Z0-9]+", q.lower())
+        followup_markers = (
+            r"\b(what about|how about|and|also|there|that|those|these|it|its|same|more|"
+            r"explain further|continue|elaborate|why|how many|which one)\b"
+        )
+        is_followup = len(words) <= 8 or bool(re.search(followup_markers, q, re.I))
+        if not is_followup:
+            return query
+        prior_user = [
+            str(item.get("content", "")).strip()
+            for item in history[-8:]
+            if item.get("role") == "user" and str(item.get("content", "")).strip()
+        ]
+        if not prior_user:
+            return query
+        # Keep the latest user topic and the current follow-up; retrieval still
+        # ranks evidence against the actual follow-up wording.
+        return f"{prior_user[-1]}\nFollow-up question: {q}"
+
     def expand_query(self, query: str) -> str:
         tokens = re.findall(r"[a-zA-Z0-9]+", query.lower())
         extra = []
         for tok in tokens:
             if tok in ABBREV_EXPANSIONS:
                 extra.append(ABBREV_EXPANSIONS[tok])
+        lowered = query.lower()
+        for phrase, expansion in QUERY_SYNONYMS.items():
+            if re.search(rf"\b{re.escape(phrase)}\b", lowered):
+                extra.append(expansion)
         for pat, sem in SEM_PATTERNS:
             if re.search(pat, query, re.I):
                 extra.append(SEM_EXPANSIONS[sem])
-        if extra:
-            return f"{query} " + " ".join(extra)
-        return query
+        return f"{query} " + " ".join(dict.fromkeys(extra)) if extra else query
 
     def parse_query_intent(self, query: str) -> dict:
         expanded = self.expand_query(query)
@@ -266,7 +326,25 @@ class ERDocsRAG:
             ch = self.chunks[idx]
             w_s = float(word_sims[idx])
             c_s = float(char_sims[idx])
-            base = 0.68 * w_s + 0.32 * c_s
+            chunk_text = ch["search_text"].lower()
+            expanded_terms = {
+                token for token in re.findall(r"[a-zA-Z0-9]+", intent["expanded_query"].lower())
+                if len(token) >= 3 and token not in STOPWORDS
+            }
+            matched_terms = sum(
+                1 for token in expanded_terms
+                if token in chunk_text or (len(token) >= 5 and token[:4] in chunk_text)
+            )
+            lexical_coverage = matched_terms / max(len(expanded_terms), 1)
+            normalized_phrase = re.sub(r"[^a-z0-9 ]", " ", query.lower())
+            normalized_phrase = " ".join(normalized_phrase.split())
+            phrase_match = bool(normalized_phrase and normalized_phrase in chunk_text)
+            base = (
+                0.58 * w_s
+                + 0.27 * c_s
+                + 0.15 * lexical_coverage
+                + (0.10 if phrase_match else 0.0)
+            )
 
             reasons = []
             boost = 0.0
@@ -331,12 +409,13 @@ class ERDocsRAG:
                     boost += 0.28
                     reasons.append("Curriculum Table")
 
-            # Keyword exact density bonus
+            # Keyword coverage rewards passages that answer more of the question,
+            # especially when students use paraphrases or omit formal terminology.
             if keywords:
-                ch_low = ch["search_text"].lower()
-                hits = sum(1 for kw in keywords if kw in ch_low)
-                kw_ratio = hits / max(len(keywords), 1)
-                boost += 0.12 * kw_ratio
+                kw_ratio = sum(1 for kw in keywords if kw in chunk_text) / max(len(keywords), 1)
+                boost += 0.16 * kw_ratio
+            if lexical_coverage >= 0.5:
+                reasons.append("Strong term coverage")
 
             total = base + boost
             scored.append(
@@ -389,7 +468,9 @@ class ERDocsRAG:
                 is_in_scope = True
             elif best.word_sim >= 0.085 and best.char_sim >= 0.12 and kw_ratio >= 0.45:
                 is_in_scope = True
-            elif bool(best.reasons) and best.word_sim >= 0.055 and kw_ratio >= 0.50:
+            elif bool(best.reasons) and best.word_sim >= 0.045 and kw_ratio >= 0.40:
+                is_in_scope = True
+            elif best.score >= 0.20 and kw_ratio >= 0.25:
                 is_in_scope = True
 
         # Context stitching: if top hit is Syllabus Modules / Marks and we found a specific course, ensure companion overview/module chunks aren't missed
@@ -544,7 +625,7 @@ class ERDocsRAG:
             if (
                 intent.get("semesters")
                 and len(intent["semesters"]) == 1
-                and re.search(r"\b(list|courses?|subjects?|credits?|curriculum)\b", query, re.I)
+                and re.search(r"\b(list|courses?|subjects?|credits?|curriculum|count|number|many)\b", effective_query, re.I)
             ):
                 sem = intent["semesters"][0]
                 sem_courses = [c for c in self.courses if c.get("semester") == sem]
@@ -705,10 +786,11 @@ class ERDocsRAG:
         # Semester course-list questions are answered from the indexed catalogue.
         # S3 requests intentionally return the same canonical course table for
         # prompts such as "S3 courses", "S3 credits", and "total courses in S3".
-        intent = self.parse_query_intent(query)
+        effective_query = self.resolve_followup_query(query, history)
+        intent = self.parse_query_intent(effective_query)
         is_s3_catalogue_question = (
             intent["semesters"] == ["S3"]
-            and re.search(r"\b(total\s+)?(list|courses?|subjects?|credits?|curriculum|count|number)\b", query, re.I)
+            and re.search(r"\b(total\s+)?(list|courses?|subjects?|credits?|curriculum|count|number|many)\b", effective_query, re.I)
         )
         is_general_semester_catalogue_question = (
             intent["semesters"]
@@ -729,7 +811,7 @@ class ERDocsRAG:
                 }
 
         results, intent, is_in_scope = self.retrieve(
-            query=query,
+            query=effective_query,
             top_k=top_k,
             semester_filter=semester_filter,
             course_filter=course_filter,
@@ -784,5 +866,5 @@ class ERDocsRAG:
                 ans = f"> *Ollama unavailable (`{exc}`) — showing Offline Grounded answer from syllabus.md.*\n\n" + ans
                 return {"answer": ans, "results": results, "in_scope": True, "mode_used": "offline_fallback"}
 
-        ans = self.synthesize_offline(query, results, intent)
+        ans = self.synthesize_offline(effective_query, results, intent)
         return {"answer": ans, "results": results, "in_scope": True, "mode_used": "offline"}
