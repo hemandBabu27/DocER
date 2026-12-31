@@ -1,5 +1,3 @@
-from pathlib import Path
-
 import streamlit as st
 
 from src.config import CHUNKS_PATH, META_PATH, SOURCE_PATH
@@ -60,7 +58,7 @@ def main():
         <div class="er-head">
             <div class="er-logo">⚡ ER Docs</div>
             <div class="er-sub">TKMCE · Electrical &amp; Computer Engineering · 2024 Scheme</div>
-            <div class="er-sub">Ask a question. Get a clear answer from the official syllabus.</div>
+            <div class="er-sub">Ask a question. Get a clear answer from syllabus.md.</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -84,8 +82,8 @@ def main():
                 "role": "assistant",
                 "content": (
                     "Hi! Ask me about ER courses, credits, marks, modules, textbooks, "
-                    "electives or academic regulations. I answer only from the official "
-                    "TKMCE 2024 Scheme documents and include page references."
+                    "electives or academic regulations. I answer only from syllabus.md "
+                    "and include page references."
                 ),
                 "sources": [],
             }
