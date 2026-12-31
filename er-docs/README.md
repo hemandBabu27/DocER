@@ -1,28 +1,32 @@
-# ⚡ ER Docs — RAG Chatbot for B.Tech ER Students
+# ⚡ ER Docs — TKMCE Electrical & Computer Engineering
 
-**ER Docs** is a closed-book Retrieval-Augmented Generation (RAG) Streamlit chatbot built strictly from the two official **TKM College of Engineering — B.Tech Electrical and Computer Engineering (2024 Scheme)** documents:
+A closed-book syllabus assistant for the TKMCE B.Tech Electrical and Computer Engineering 2024 Scheme. The only knowledge source is the repository-root `syllabus.md`.
 
-1. `data/er-curriculum-syllabus.pdf` (2024 Curriculum, Academic Regulations, S1–S8 Scheme Summary, Electives, Minors, Honours & S1–S2 Syllabi — 113 pages)
-2. `data/b-tech-e-r-s3-s8-syllabus-2024-scheme.pdf` (Semester III–VIII Detailed Syllabi, CIA/ESE Patterns, Lesson Plans, Labs, Minors & Honours — 418 pages)
+## Run locally
 
-## Features
-- **Strictly Grounded Closed-Book RAG:** Answers only from the two indexed ER PDFs with exact `[filename, Page X]` and course code citations, refusing out-of-scope questions.
-- **Course- & Structure-Aware Indexing:** Propagates semester, track (Core / PEC / OEC / IEC / Minor / Honours), course code, title, and section labels (`Course Overview & COs`, `Marks & ESE Pattern`, `Syllabus Modules`, `Textbooks & References`, `Lesson Plan / Lecture Schedule`, `Academic Regulations`, `Semester Curriculum Table`).
-- **Hybrid Retrieval:** Combines word n-gram TF-IDF, character n-gram TF-IDF (robust to typos), query abbreviation expansion (`DBMS`, `OS`, `COA`, `DSA`, `CIA`, `ESE`, etc.), and metadata boosting for course codes, course titles, semesters, and sections.
-- **Zero-API Default + Optional LLM Modes:** Works immediately in **Offline Grounded** mode without any API key, and optionally supports **Gemini (`google-genai`)** or **Local Ollama** synthesis.
+From the repository root:
 
-## Quick Start
-
-```powershell
-cd c:\Users\HP\OneDrive\Desktop\er-docs
+```bash
+cd er-docs
 pip install -r requirements.txt
 python -m src.ingest
 streamlit run app.py
 ```
 
-## Running Verification Tests
+The app also rebuilds its local search index automatically when `syllabus.md` changes.
 
-```powershell
-cd c:\Users\HP\OneDrive\Desktop\er-docs
-python -m unittest discover -s tests -v
-```
+## How answers are grounded
+
+- Hybrid word/character TF-IDF retrieval supports natural-language queries and common typos.
+- Course codes, course titles, semester labels, modules, credits, assessment, and regulations are indexed from the Markdown source.
+- Offline answers quote or summarize retrieved source passages and cite `syllabus.md` page markers.
+- If the source does not support an answer, DocER says it could not find the information.
+- No external PDF files or API key are required for normal offline use.
+
+## Deploy with Streamlit Community Cloud
+
+- Repository: `hemandBabu27/DocER`
+- Main file path: `er-docs/app.py`
+- Requirements file: `er-docs/requirements.txt`
+
+The app expects `syllabus.md` at the repository root, as committed in this repository.
