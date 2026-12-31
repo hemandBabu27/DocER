@@ -274,186 +274,150 @@ def split_into_chunks(text: str, max_chars: int = 1250, overlap: int = 180) -> L
 
 
 def extract_all_pages() -> Tuple[List[dict], List[dict]]:
+    """Index the uploaded syllabus.md while preserving its printed page markers."""
+    from .config import SOURCE_PATH
+
+    if not SOURCE_PATH.exists():
+        raise FileNotFoundError(
+            f"Missing syllabus source: {SOURCE_PATH}. Place syllabus.md at the repository root."
+        )
+
+    raw = SOURCE_PATH.read_text(encoding="utf-8")
+    lines = raw.splitlines()
+    pages: List[Tuple[int, str]] = []
+    current_page = 1
+    buffer: List[str] = []
+
+    # The merged Markdown retains printed page numbers as standalone lines.
+    # A marker starts the next page; repeated page numbers are valid because
+    # multiple official syllabus sections were merged into this one file.
+    for line in lines:
+        marker = re.fullmatch(r"\s*(\d{1,3})\s*", line)
+        if marker and buffer and any(x.strip() for x in buffer):
+            pages.append((current_page, "\n".join(buffer).strip()))
+            current_page = int(marker.group(1))
+            buffer = []
+        else:
+            buffer.append(line)
+    if buffer and any(x.strip() for x in buffer):
+        pages.append((current_page, "\n".join(buffer).strip()))
+
     all_chunks: List[dict] = []
     courses_map: Dict[str, dict] = {}
     chunk_counter = 0
+    current_semester = "General / Curriculum"
+    current_course_code = ""
+    current_course_title = ""
 
-    for src in SOURCE_FILES:
-        pdf_path = DATA_DIR / src["filename"]
-        if not pdf_path.exists():
-            raise FileNotFoundError(f"Missing required source file: {pdf_path}")
+    semester_names = {
+        "FIRST": "S1", "SECOND": "S2", "THIRD": "S3", "FOURTH": "S4",
+        "FIFTH": "S5", "SIXTH": "S6", "SEVENTH": "S7", "EIGHTH": "S8",
+        "I": "S1", "II": "S2", "III": "S3", "IV": "S4",
+        "V": "S5", "VI": "S6", "VII": "S7", "VIII": "S8",
+    }
 
-        doc = pymupdf.open(str(pdf_path))
-        current_semester = "General / Regulations" if src["filename"] == "er-curriculum-syllabus.pdf" else "S3"
-        current_track = "Curriculum & Core"
-        current_course_code = ""
-        current_course_title = ""
-        in_curriculum_tables = False
+    for page_num, page_text in pages:
+        cleaned = re.sub(r"\n{3,}", "\n\n", page_text).strip()
+        if not cleaned:
+            continue
 
-        for page_idx in range(len(doc)):
-            page_num = page_idx + 1
-            page = doc[page_idx]
-            raw_text = page.get_text("text") or ""
-            cleaned_text = clean_page_text(raw_text)
-            lines = [ln.strip() for ln in cleaned_text.splitlines() if ln.strip()]
+        sem_match = re.search(
+            r"\b(FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH)\s+SEMESTER\b"
+            r"|\bSEMESTER\s*[- ]\s*(VIII|VII|VI|IV|III|II|V|I|[1-8])\b",
+            cleaned[:1800], re.I
+        )
+        if sem_match:
+            token = (sem_match.group(1) or sem_match.group(2)).upper()
+            current_semester = semester_names.get(token, f"S{token}" if token.isdigit() else current_semester)
 
-            if not lines:
-                continue
-
-            top_3 = " ".join(lines[:3]).upper()
-
-            # Track section / divider resets
-            if "CURRICULUM" in top_3 and "ELECTRICAL & COMPUTER" in top_3 and page_num <= 20:
-                in_curriculum_tables = True
-                current_course_code = ""
-                current_course_title = ""
-                current_semester = "Curriculum Overview"
-
-            if "SEMESTER-I SYLLABUS" in top_3 or "SEMESTER I SYLLABUS" in top_3:
-                in_curriculum_tables = False
-                current_semester = "S1"
-                current_course_code = ""
-                current_course_title = ""
-
-            if re.match(r"^(MINORS?|HONOURS?)\b", lines[0], re.I) and len(lines) <= 5:
-                current_track = "Minor" if "MINOR" in lines[0].upper() else "Honours"
-                current_course_code = ""
-                current_course_title = ""
-                continue
-
-            sem_hit = detect_semester_banner(lines)
-            if (
-                sem_hit
-                and not (src["filename"] == "er-curriculum-syllabus.pdf" and page_num < 18)
-                and (len(lines) <= 45 or "SL" in top_3 or "CODE" in top_3 or "SYLLABUS" in top_3)
-            ):
-                current_semester = sem_hit
-                if not detect_course_start(lines, cleaned_text):
-                    # New semester curriculum summary page -> reset course tracking
-                    current_course_code = ""
-                    current_course_title = ""
-                    if "MINORS" in cleaned_text.upper() or "HONOURS" in cleaned_text.upper():
-                        current_track = "Semester Curriculum Summary"
-                    else:
-                        current_track = "Core / Curriculum"
-
-            course_hit = detect_course_start(lines, cleaned_text)
-            if course_hit:
-                in_curriculum_tables = False
-                current_course_code, current_course_title = course_hit
-                inferred_sem = infer_sem_from_code(current_course_code)
-                if inferred_sem and current_semester in ("General / Regulations", "Curriculum Overview"):
-                    current_semester = inferred_sem
-                elif inferred_sem and not ("24MCP110" in current_course_code or "24MCT110" in current_course_code):
-                    current_semester = inferred_sem
-
-                if re.search(r"24[A-Z]{2}M\d{3}", current_course_code):
-                    current_track = "Minor"
-                elif re.search(r"24[A-Z]{2}H\d{3}", current_course_code):
-                    current_track = "Honours"
-                elif re.search(r"24[A-Z]{2}E\d{3}", current_course_code):
-                    current_track = "Professional Elective (PEC)"
-                elif re.search(r"24[A-Z]{2}O\d{3}", current_course_code):
-                    current_track = "Open Elective (OEC)"
-                elif re.search(r"24[A-Z]{2}I\d{3}", current_course_code):
-                    current_track = "Industry Elective (IEC)"
-                else:
-                    current_track = "Core / Curriculum"
-
-                if current_course_code not in courses_map:
-                    # Extract L T P J S C if nearby
-                    ltp_match = re.search(
-                        r"L\s+T\s+P\s+J\s+S\s+C[^\n]*\n\s*(?:2024\s*\n\s*)?([0-9]+\s+[0-9]+\s+[0-9]+\s+[0-9]+\s+[0-9]+\s+[0-9\*]+)",
-                        cleaned_text[:800],
-                    )
-                    if not ltp_match:
-                        ltp_match = re.search(
-                            r"\b([0-4]\s+[0-3]\s+[0-4]\s+[0-3]\s+[0-9]\s+[0-9\*]+)\b",
-                            cleaned_text[:800],
-                        )
-                    ltp_val = re.sub(r"\s+", " ", ltp_match.group(1)).strip() if ltp_match else ""
-                    courses_map[current_course_code] = {
-                        "course_code": current_course_code,
-                        "course_title": current_course_title,
-                        "semester": current_semester,
-                        "track": current_track,
-                        "ltpjsc": ltp_val,
-                        "source_file": src["filename"],
-                        "page_start": page_num,
-                        "page_end": page_num,
-                    }
-            elif current_course_code and current_course_code in courses_map:
-                courses_map[current_course_code]["page_end"] = page_num
-
-            # Build normalized page text: for curriculum/summary/rules pages (without active course syllabus or first page of course),
-            # also append clean markdown tables from find_tables() so column headers & numbers stay unambiguous.
-            page_content = cleaned_text
-            is_summary_or_table_page = (
-                in_curriculum_tables
-                or (sem_hit is not None and not course_hit)
-                or bool(re.search(r"LIST OF ELECTIVES|LIST OF MINORS|GRADE POINT|CREDITS FOR|ACTIVITY POINTS", cleaned_text, re.I))
+        # Extract detailed course sections. These headers occur as Markdown
+        # table rows such as |**24ERT402**|**SIGNALS AND SYSTEMS**|.
+        for match in re.finditer(
+            r"\|\s*\*\*(24[A-Z]{2,4}\d{3})\*\*\s*\|\s*\*\*([^*\n]+)\*\*",
+            cleaned, re.I
+        ):
+            code = match.group(1).upper()
+            title = re.sub(r"\s+", " ", match.group(2)).strip(" *")
+            inferred = infer_sem_from_code(code)
+            sem = inferred or current_semester
+            track = (
+                "Minor" if re.search(r"24[A-Z]{2}M\d{3}", code) else
+                "Honours" if re.search(r"24[A-Z]{2}H\d{3}", code) else
+                "Professional Elective" if re.search(r"24[A-Z]{2}E\d{3}", code) else
+                "Open Elective" if re.search(r"24[A-Z]{2}O\d{3}", code) else
+                "Core"
             )
-            if is_summary_or_table_page:
-                try:
-                    tabs = page.find_tables()
-                    md_tables = []
-                    for t in tabs.tables:
-                        rows = t.extract()
-                        # Only convert useful non-trivial tables (curriculum / marks / grading / lists)
-                        if rows and len(rows) >= 2 and len(rows[0]) >= 3:
-                            md = table_to_markdown(rows)
-                            if md and len(md) > 30:
-                                md_tables.append(md)
-                    if md_tables:
-                        page_content = f"{cleaned_text}\n\n[Structured Table Data]\n" + "\n\n".join(md_tables)
-                except Exception:
-                    pass
+            after = cleaned[match.end():match.end()+500]
+            ltp = re.search(r"\b([0-4])\s+([0-3])\s+([0-6])\s+([0-4])\s+([0-9]{1,2})\s+([0-9]{1,2}\*?)\b", after)
+            ltpjsc = " ".join(ltp.groups()) if ltp else ""
+            if code not in courses_map:
+                courses_map[code] = {
+                    "course_code": code,
+                    "course_title": title,
+                    "semester": sem,
+                    "track": track,
+                    "ltpjsc": ltpjsc,
+                    "source_file": "syllabus.md",
+                    "page_start": page_num,
+                    "page_end": page_num,
+                }
 
-            default_sec = (
-                "Course Syllabus"
-                if current_course_code
-                else ("Curriculum Summary" if is_summary_or_table_page else "Academic Regulations")
+        # Course codes in curriculum tables are also useful for lookup even
+        # when the detailed syllabus section is not present in this page.
+        for row in re.finditer(
+            r"\|\s*\d+\s*\|[^|\n]*\|\s*(24[A-Z]{2,4}\d{3})\s*\|[^|\n]*\|\s*([^|\n]+)",
+            cleaned, re.I
+        ):
+            code = row.group(1).upper()
+            title = re.sub(r"<[^>]+>", " ", row.group(2))
+            title = re.sub(r"\s+", " ", title).strip(" *")
+            if code not in courses_map and title:
+                sem = infer_sem_from_code(code) or current_semester
+                courses_map[code] = {
+                    "course_code": code,
+                    "course_title": title,
+                    "semester": sem,
+                    "track": "Curriculum",
+                    "ltpjsc": "",
+                    "source_file": "syllabus.md",
+                    "page_start": page_num,
+                    "page_end": page_num,
+                }
+
+        # Break page content into overlapping passages, retaining table rows
+        # and headings. This is the canonical retrieval source for every answer.
+        for idx, body in enumerate(split_into_chunks(cleaned, max_chars=1450, overlap=220)):
+            codes = sorted(set(CODE_RE.findall(body)))
+            code = codes[0] if len(codes) == 1 else ""
+            course = courses_map.get(code, {})
+            section = detect_section_label(body, "Curriculum / Syllabus")
+            chunk_counter += 1
+            banner = (
+                f"Source: syllabus.md | Page: {page_num} | "
+                f"Semester: {course.get('semester', current_semester)} | Section: {section}"
             )
+            if code:
+                banner += f" | Course: {code} - {course.get('course_title', '')}"
+            all_chunks.append({
+                "id": f"chunk_{chunk_counter:05d}",
+                "source_file": "syllabus.md",
+                "source_label": "TKMCE B.Tech Electrical and Computer Engineering — 2024 Scheme",
+                "page": page_num,
+                "chunk_in_page": idx + 1,
+                "semester": course.get("semester", current_semester),
+                "track": course.get("track", "Curriculum"),
+                "course_code": code,
+                "course_title": course.get("course_title", ""),
+                "section": section,
+                "mentioned_codes": codes,
+                "text": body,
+                "search_text": f"[{banner}]\n{body}",
+            })
 
-            sub_chunks = split_into_chunks(page_content, max_chars=1250, overlap=180)
-            for idx_in_page, body in enumerate(sub_chunks):
-                section_label = detect_section_label(body, default_sec)
-                all_codes_in_chunk = sorted(set(CODE_RE.findall(body)))
-                chunk_counter += 1
-                banner_parts = [
-                    f"Source: {src['filename']}",
-                    f"Page: {page_num}",
-                    f"Semester: {current_semester}",
-                    f"Section: {section_label}",
-                ]
-                if current_course_code:
-                    banner_parts.append(f"Course: {current_course_code} - {current_course_title}")
-                banner = " | ".join(banner_parts)
-
-                all_chunks.append(
-                    {
-                        "id": f"chunk_{chunk_counter:05d}",
-                        "source_file": src["filename"],
-                        "source_label": src["label"],
-                        "page": page_num,
-                        "chunk_in_page": idx_in_page + 1,
-                        "semester": current_semester,
-                        "track": current_track,
-                        "course_code": current_course_code,
-                        "course_title": current_course_title,
-                        "section": section_label,
-                        "mentioned_codes": all_codes_in_chunk,
-                        "text": body,
-                        "search_text": f"[{banner}]\n{body}",
-                    }
-                )
-
-    courses_list = sorted(
-        courses_map.values(),
-        key=lambda c: (c["semester"], c["course_code"]),
-    )
+    courses_list = sorted(courses_map.values(), key=lambda c: (c["semester"], c["course_code"]))
+    if not all_chunks:
+        raise ValueError("No readable content was found in syllabus.md.")
     return all_chunks, courses_list
-
 
 def build_index() -> dict:
     STORAGE_DIR.mkdir(parents=True, exist_ok=True)
