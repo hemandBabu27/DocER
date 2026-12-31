@@ -102,6 +102,11 @@ SEM_EXPANSIONS = {
 }
 
 
+S3_DISPLAY_CODES = {
+    "24EEM310", "24ERJ303", "24ERP304", "24ERT305",
+    "24ESP307", "24EST332", "24HUT310", "24MAP301",
+}
+
 S6_DISPLAY_CODES = {
     "24EEM609", "24ERE625", "24ERE664", "24ERP601",
     "24ERP602", "24ERT603", "24ESP608", "24SPJ607",
@@ -543,8 +548,10 @@ class ERDocsRAG:
             ):
                 sem = intent["semesters"][0]
                 sem_courses = [c for c in self.courses if c.get("semester") == sem]
-                if sem == "S6":
-                    by_code = {c.get("course_code"): c for c in self.courses}
+                by_code = {c.get("course_code"): c for c in self.courses}
+                if sem == "S3":
+                    sem_courses = [by_code[code] for code in S3_DISPLAY_CODES if code in by_code]
+                elif sem == "S6":
                     sem_courses = [by_code[code] for code in S6_DISPLAY_CODES if code in by_code]
                 if sem_courses:
                     rows = [
@@ -695,18 +702,22 @@ class ERDocsRAG:
                 "mode_used": mode,
             }
 
-        # Semester-only course-list questions are answered directly from the
-        # indexed course catalogue. They should not depend on semantic retrieval
-        # scoring, which can incorrectly mark short queries such as "S6 courses"
-        # as out of scope.
+        # Semester course-list questions are answered from the indexed catalogue.
+        # S3 requests intentionally return the same canonical course table for
+        # prompts such as "S3 courses", "S3 credits", and "total courses in S3".
         intent = self.parse_query_intent(query)
-        if (
+        is_s3_catalogue_question = (
+            intent["semesters"] == ["S3"]
+            and re.search(r"\b(total\s+)?(list|courses?|subjects?|credits?|curriculum|count|number)\b", query, re.I)
+        )
+        is_general_semester_catalogue_question = (
             intent["semesters"]
             and len(intent["semesters"]) == 1
             and not intent["explicit_codes"]
             and not intent["matched_courses"]
             and re.search(r"\b(list|courses?|subjects?|credits?|curriculum)\b", query, re.I)
-        ):
+        )
+        if is_s3_catalogue_question or is_general_semester_catalogue_question:
             sem_courses = [c for c in self.courses if c["semester"] == intent["semesters"][0]]
             if sem_courses:
                 answer = self.synthesize_offline(query, [], intent)
